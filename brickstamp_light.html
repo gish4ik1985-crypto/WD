@@ -265,6 +265,8 @@
 
   const SAVE_KEY = 'brickstamp_fireflies_v1';
   const PATH_COLORS = ['#56e8ff', '#ffc857', '#c592ff', '#ff8ab8', '#6dffb5', '#ff9b52', '#82b0ff'];
+  const PORTAL_PAIR = { p: 'q', q: 'p', u: 'v', v: 'u' };
+  const PORTAL_COLOR = { p: '#56e8ff', q: '#56e8ff', u: '#ff8ab8', v: '#ff8ab8' };
   const ORTHO = [
     { dx: 0, dy: -1, angle: -Math.PI / 2 },
     { dx: 1, dy: 0,  angle: 0 },
@@ -273,7 +275,7 @@
   ];
 
   // Continuous 6-stage map: 1 -> 2 -> 3 -> 5 -> 6 -> 7 fireflies, ZERO teleports!
-  const MAP = {"w":10,"h":7,"grid":["##########","#.......l#","#........#","#.....s..#","#........#","##.......#","##########"],"stages":[{"num":1,"nameRu":"Первый огонёк","nameEn":"First Firefly","rects":[[1,1,3,2]],"litRects":[[1,1,3,2]],"addPieces":[{"x":3,"y":2,"step":"slide","initDir":0}],"startPieces":[{"id":0,"x":3,"y":2,"step":"slide","dir":0,"bornStage":0}],"sockets":[[1,2]],"solDirs":[3],"solStart":0,"winningStarters":[0],"hintRu":"Поверни огонёк на фонарик и нажми ПУСК!","hintEn":"Aim the firefly at the lantern and tap LAUNCH!"},{"num":2,"nameRu":"Искра","nameEn":"Spark","rects":[[1,1,4,3]],"litRects":[[1,1,4,3]],"addPieces":[{"x":3,"y":2,"step":1,"initDir":1}],"startPieces":[{"id":0,"x":1,"y":2,"step":"slide","dir":2,"bornStage":0},{"id":1,"x":3,"y":2,"step":1,"dir":1,"bornStage":1}],"sockets":[[4,2],[3,3]],"solDirs":[1,2],"solStart":0,"winningStarters":[0],"hintRu":"Светлячок (∞) летит до края и будит соседа (1) — направь его вниз!","hintEn":"Firefly (∞) glides to the edge and wakes (1) — aim it down!"},{"num":3,"nameRu":"Мост из искры","nameEn":"Spark Bridge","rects":[[5,1,6,3],[1,4,4,4]],"litRects":[[1,1,4,3],[5,1,6,3],[1,4,4,4]],"addPieces":[{"x":4,"y":3,"step":1,"initDir":2}],"startPieces":[{"id":0,"x":4,"y":2,"step":"slide","dir":1,"bornStage":1},{"id":1,"x":3,"y":3,"step":1,"dir":2,"bornStage":1},{"id":2,"x":4,"y":3,"step":1,"dir":2,"bornStage":2}],"sockets":[[6,2],[4,3],[4,2]],"solDirs":[1,1,0],"solStart":1,"winningStarters":[1],"hintRu":"Выбери СТАРТ на нижней левой (1) и веди цепочку: вправо → вверх → слайдер (∞) вправо!","hintEn":"Set START on the lower-left (1) and chain: right → up → slider (∞) right!"},{"num":4,"nameRu":"К узлу реле","nameEn":"Into the Relay","rects":[[7,1,7,4],[5,4,6,4]],"litRects":[[1,1,4,3],[5,1,6,3],[1,4,4,4],[7,1,7,4],[5,4,6,4]],"addPieces":[{"x":5,"y":2,"step":1,"initDir":2},{"x":6,"y":3,"step":1,"initDir":1}],"startPieces":[{"id":0,"x":6,"y":2,"step":"slide","dir":1,"bornStage":1},{"id":1,"x":4,"y":3,"step":1,"dir":1,"bornStage":1},{"id":2,"x":4,"y":2,"step":1,"dir":0,"bornStage":2},{"id":3,"x":5,"y":2,"step":1,"dir":2,"bornStage":3},{"id":4,"x":6,"y":3,"step":1,"dir":1,"bornStage":3}],"sockets":[[6,3],[4,2],[5,2],[6,2],[6,4]],"solDirs":[2,0,1,1,2],"solStart":1,"winningStarters":[1],"hintRu":"Стартуй с (4,3): вверх → вправо → вправо → слайдер (∞) вниз садится на реле (✦)!","hintEn":"Start at (4,3): up → right → right → slider (∞) drops right onto the relay (✦)!"},{"num":5,"nameRu":"Пуск реле","nameEn":"Relay Ignition","rects":[[8,1,8,5],[1,5,7,5]],"litRects":[[1,1,4,3],[5,1,6,3],[1,4,4,4],[7,1,7,4],[5,4,6,4],[8,1,8,5],[1,5,7,5]],"addPieces":[{"x":7,"y":3,"step":2,"initDir":1}],"startPieces":[{"id":0,"x":6,"y":3,"step":"slide","dir":2,"bornStage":1},{"id":1,"x":4,"y":2,"step":1,"dir":0,"bornStage":1},{"id":2,"x":5,"y":2,"step":1,"dir":1,"bornStage":2},{"id":3,"x":6,"y":2,"step":1,"dir":1,"bornStage":3},{"id":4,"x":6,"y":4,"step":1,"dir":2,"bornStage":3},{"id":5,"x":7,"y":3,"step":2,"dir":1,"bornStage":4}],"sockets":[[8,3],[5,2],[6,2],[6,3],[6,4],[7,1]],"solDirs":[1,1,1,2,0,0],"solStart":1,"winningStarters":[1],"hintRu":"Стартуй с (4,2) вправо! (1) садится на реле (✦), слайдер (∞) будит (2) вверх, а реле — нижнюю вправо!","hintEn":"Start at (4,2) right! (1) lands on the relay (✦), slider (∞) sends (2) up, relay pushes bottom right!"},{"num":6,"nameRu":"Полный свет","nameEn":"Full Light","rects":[[1,1,8,5]],"litRects":[[1,1,4,3],[5,1,6,3],[1,4,4,4],[7,1,7,4],[5,4,6,4],[8,1,8,5],[1,5,7,5],[1,1,8,5]],"addPieces":[{"x":6,"y":1,"step":"slide","initDir":0}],"startPieces":[{"id":0,"x":8,"y":3,"step":"slide","dir":1,"bornStage":1},{"id":1,"x":5,"y":2,"step":1,"dir":1,"bornStage":1},{"id":2,"x":6,"y":2,"step":1,"dir":1,"bornStage":2},{"id":3,"x":6,"y":3,"step":1,"dir":2,"bornStage":3},{"id":4,"x":6,"y":4,"step":1,"dir":0,"bornStage":3},{"id":5,"x":7,"y":1,"step":2,"dir":0,"bornStage":4},{"id":6,"x":6,"y":1,"step":"slide","dir":0,"bornStage":5}],"sockets":[[6,1],[4,2],[5,2],[7,3],[6,5],[5,1],[6,4]],"solDirs":[0,3,3,1,2,3,2],"solStart":0,"winningStarters":[0],"hintRu":"ФИНАЛ! Слайдер (∞) из (8,3) вверх через (↺) запускает (2) как живой стопор на (5,1) — и каскад по всему полю!","hintEn":"FINALE! Slider (∞) from (8,3) turns at (↺), uses (2) as a live stopper at (5,1), and triggers the whole field!"}]};
+  const MAP = {"w":14,"h":9,"grid":["##############","#.......l...r#","#........#.r.#","#.....s..#s..#","#.......p#q..#","##..........r#","#..u#v.s.....#","#r..#.......l#","##############"],"stages":[{"num":1,"nameRu":"Первый огонёк","nameEn":"First Firefly","rects":[[1,1,3,2]],"litRects":[[1,1,3,2]],"addPieces":[{"x":3,"y":2,"step":"slide","initDir":0}],"startPieces":[{"id":0,"x":3,"y":2,"step":"slide","dir":0,"bornStage":0}],"sockets":[[1,2]],"solDirs":{"0":3},"solStart":0,"winningStarters":[0],"hintRu":"Поверни огонёк на фонарик и нажми ПУСК!","hintEn":"Aim the firefly at the lantern and tap LAUNCH!","activeIds":[0]},{"num":2,"nameRu":"Искра","nameEn":"Spark","rects":[[1,1,4,3]],"litRects":[[1,1,4,3]],"addPieces":[{"x":3,"y":2,"step":1,"initDir":1}],"startPieces":[{"id":0,"x":1,"y":2,"step":"slide","dir":2,"bornStage":0},{"id":1,"x":3,"y":2,"step":1,"dir":1,"bornStage":1}],"sockets":[[4,2],[3,3]],"solDirs":{"0":1,"1":2},"solStart":0,"winningStarters":[0],"hintRu":"Светлячок (∞) летит до края и будит соседа (1) — направь его вниз!","hintEn":"Firefly (∞) glides to the edge and wakes (1) — aim it down!","activeIds":[0,1]},{"num":3,"nameRu":"Мост из искры","nameEn":"Spark Bridge","rects":[[5,1,6,3],[1,4,4,4]],"litRects":[[1,1,4,3],[5,1,6,3],[1,4,4,4]],"addPieces":[{"x":4,"y":3,"step":1,"initDir":2}],"startPieces":[{"id":0,"x":4,"y":2,"step":"slide","dir":1,"bornStage":1},{"id":1,"x":3,"y":3,"step":1,"dir":2,"bornStage":1},{"id":2,"x":4,"y":3,"step":1,"dir":2,"bornStage":2}],"sockets":[[6,2],[4,3],[4,2]],"solDirs":{"0":1,"1":1,"2":0},"solStart":1,"winningStarters":[1],"hintRu":"Выбери СТАРТ на нижней левой (1) и веди цепочку: вправо → вверх → слайдер (∞) вправо!","hintEn":"Set START on the lower-left (1) and chain: right → up → slider (∞) right!","activeIds":[0,1,2]},{"num":4,"nameRu":"К узлу реле","nameEn":"Into the Relay","rects":[[7,1,7,4],[5,4,6,4]],"litRects":[[1,1,4,3],[5,1,6,3],[1,4,4,4],[7,1,7,4],[5,4,6,4]],"addPieces":[{"x":5,"y":2,"step":1,"initDir":2},{"x":6,"y":3,"step":1,"initDir":1}],"startPieces":[{"id":0,"x":6,"y":2,"step":"slide","dir":1,"bornStage":1},{"id":1,"x":4,"y":3,"step":1,"dir":1,"bornStage":1},{"id":2,"x":4,"y":2,"step":1,"dir":0,"bornStage":2},{"id":3,"x":5,"y":2,"step":1,"dir":2,"bornStage":3},{"id":4,"x":6,"y":3,"step":1,"dir":1,"bornStage":3}],"sockets":[[6,3],[4,2],[5,2],[6,2],[6,4]],"solDirs":{"0":2,"1":0,"2":1,"3":1,"4":2},"solStart":1,"winningStarters":[1],"hintRu":"Стартуй с (4,3): вверх → вправо → вправо → слайдер (∞) вниз садится на реле (✦)!","hintEn":"Start at (4,3): up → right → right → slider (∞) drops right onto the relay (✦)!","activeIds":[0,1,2,3,4]},{"num":5,"nameRu":"Пуск реле","nameEn":"Relay Ignition","rects":[[8,1,8,5],[1,5,7,5]],"litRects":[[1,1,4,3],[5,1,6,3],[1,4,4,4],[7,1,7,4],[5,4,6,4],[8,1,8,5],[1,5,7,5]],"addPieces":[{"x":7,"y":3,"step":2,"initDir":1}],"startPieces":[{"id":0,"x":6,"y":3,"step":"slide","dir":2,"bornStage":1},{"id":1,"x":4,"y":2,"step":1,"dir":0,"bornStage":1},{"id":2,"x":5,"y":2,"step":1,"dir":1,"bornStage":2},{"id":3,"x":6,"y":2,"step":1,"dir":1,"bornStage":3},{"id":4,"x":6,"y":4,"step":1,"dir":2,"bornStage":3},{"id":5,"x":7,"y":3,"step":2,"dir":1,"bornStage":4}],"sockets":[[8,3],[5,2],[6,2],[6,3],[6,4],[7,1]],"solDirs":{"0":1,"1":1,"2":1,"3":2,"4":0,"5":0},"solStart":1,"winningStarters":[1],"hintRu":"Стартуй с (4,2) вправо! (1) садится на реле (✦), слайдер (∞) будит (2) вверх, а реле — нижнюю вправо!","hintEn":"Start at (4,2) right! (1) lands on the relay (✦), slider (∞) sends (2) up, relay pushes bottom right!","activeIds":[0,1,2,3,4,5]},{"num":6,"nameRu":"Полный свет","nameEn":"Full Light","rects":[[1,1,8,5]],"litRects":[[1,1,4,3],[5,1,6,3],[1,4,4,4],[7,1,7,4],[5,4,6,4],[8,1,8,5],[1,5,7,5],[1,1,8,5]],"addPieces":[{"x":6,"y":1,"step":"slide","initDir":0}],"startPieces":[{"id":0,"x":8,"y":3,"step":"slide","dir":1,"bornStage":1},{"id":1,"x":5,"y":2,"step":1,"dir":1,"bornStage":1},{"id":2,"x":6,"y":2,"step":1,"dir":1,"bornStage":2},{"id":3,"x":6,"y":3,"step":1,"dir":2,"bornStage":3},{"id":4,"x":6,"y":4,"step":1,"dir":0,"bornStage":3},{"id":5,"x":7,"y":1,"step":2,"dir":0,"bornStage":4},{"id":6,"x":6,"y":1,"step":"slide","dir":0,"bornStage":5}],"sockets":[[6,1],[4,2],[5,2],[7,3],[6,5],[5,1],[6,4]],"solDirs":{"0":0,"1":3,"2":3,"3":1,"4":2,"5":3,"6":2},"solStart":0,"winningStarters":[0],"hintRu":"ФИНАЛ! Слайдер (∞) из (8,3) вверх через (↺) запускает (2) как живой стопор на (5,1) — и каскад по всему полю!","hintEn":"FINALE! Slider (∞) from (8,3) turns at (↺), uses (2) as a live stopper at (5,1), and triggers the whole field!","activeIds":[0,1,2,3,4,5,6]},{"num":7,"nameRu":"За каменной стеной","nameEn":"Beyond the Wall","rects":[[9,1,10,5]],"litRects":[[1,1,4,3],[5,1,6,3],[1,4,4,4],[7,1,7,4],[5,4,6,4],[8,1,8,5],[1,5,7,5],[1,1,8,5],[9,1,10,5]],"addPieces":[{"x":7,"y":4,"step":"slide","initDir":0},{"x":10,"y":4,"step":1,"initDir":0}],"startPieces":[{"id":0,"x":6,"y":1,"step":"slide","dir":3,"bornStage":1},{"id":1,"x":4,"y":2,"step":1,"dir":3,"bornStage":1},{"id":2,"x":5,"y":2,"step":1,"dir":3,"bornStage":2},{"id":3,"x":7,"y":3,"step":1,"dir":1,"bornStage":3},{"id":4,"x":6,"y":5,"step":1,"dir":2,"bornStage":3},{"id":5,"x":5,"y":1,"step":2,"dir":3,"bornStage":4},{"id":6,"x":6,"y":4,"step":"slide","dir":2,"bornStage":5},{"id":7,"x":7,"y":4,"step":"slide","dir":0,"bornStage":6},{"id":8,"x":10,"y":4,"step":1,"dir":0,"bornStage":6}],"activeIds":[3,7,8],"sockets":[[7,4],[10,4],[10,5]],"solDirs":{"3":2,"7":1,"8":2},"solStart":3,"winningStarters":[3],"hintRu":"Стартуй с P3 (7,3) вниз — она толкнёт слайдер (∞) прямо в портал (◈) сквозь стену!","hintEn":"Start at (7,3) going down — it pushes the slider (∞) through the portal (◈) past the wall!"},{"num":8,"nameRu":"Восточная искра","nameEn":"East Spark","rects":[[11,1,12,5]],"litRects":[[1,1,4,3],[5,1,6,3],[1,4,4,4],[7,1,7,4],[5,4,6,4],[8,1,8,5],[1,5,7,5],[1,1,8,5],[9,1,10,5],[11,1,12,5]],"addPieces":[{"x":11,"y":3,"step":2,"initDir":2},{"x":10,"y":2,"step":1,"initDir":3}],"startPieces":[{"id":0,"x":6,"y":1,"step":"slide","dir":3,"bornStage":1},{"id":1,"x":4,"y":2,"step":1,"dir":3,"bornStage":1},{"id":2,"x":5,"y":2,"step":1,"dir":3,"bornStage":2},{"id":3,"x":7,"y":4,"step":1,"dir":2,"bornStage":3},{"id":4,"x":6,"y":5,"step":1,"dir":2,"bornStage":3},{"id":5,"x":5,"y":1,"step":2,"dir":3,"bornStage":4},{"id":6,"x":6,"y":4,"step":"slide","dir":2,"bornStage":5},{"id":7,"x":10,"y":4,"step":"slide","dir":1,"bornStage":6},{"id":8,"x":10,"y":5,"step":1,"dir":2,"bornStage":6},{"id":9,"x":11,"y":3,"step":2,"dir":2,"bornStage":7},{"id":10,"x":10,"y":2,"step":1,"dir":3,"bornStage":7}],"activeIds":[7,8,9,10],"sockets":[[10,1],[8,4],[11,5],[11,2]],"solDirs":{"8":0,"7":0,"9":2,"10":1},"solStart":8,"winningStarters":[8],"hintRu":"Нижняя (1) уходит в портал (◈) влево, слайдер (∞) летит вверх сквозь (✦) и будит обе правые!","hintEn":"Bottom (1) warps left through the portal (◈), slider (∞) shoots up via (✦) waking both right!"},{"num":9,"nameRu":"Восточный вираж","nameEn":"East Bend","rects":[[5,6,12,6]],"litRects":[[1,1,4,3],[5,1,6,3],[1,4,4,4],[7,1,7,4],[5,4,6,4],[8,1,8,5],[1,5,7,5],[1,1,8,5],[9,1,10,5],[11,1,12,5],[5,6,12,6]],"addPieces":[{"x":12,"y":2,"step":1,"initDir":2},{"x":12,"y":3,"step":3,"initDir":3}],"startPieces":[{"id":0,"x":6,"y":1,"step":"slide","dir":3,"bornStage":1},{"id":1,"x":4,"y":2,"step":1,"dir":3,"bornStage":1},{"id":2,"x":5,"y":2,"step":1,"dir":3,"bornStage":2},{"id":3,"x":7,"y":4,"step":1,"dir":2,"bornStage":3},{"id":4,"x":6,"y":5,"step":1,"dir":2,"bornStage":3},{"id":5,"x":5,"y":1,"step":2,"dir":3,"bornStage":4},{"id":6,"x":6,"y":4,"step":"slide","dir":2,"bornStage":5},{"id":7,"x":10,"y":1,"step":"slide","dir":0,"bornStage":6},{"id":8,"x":8,"y":4,"step":1,"dir":0,"bornStage":6},{"id":9,"x":11,"y":5,"step":2,"dir":2,"bornStage":7},{"id":10,"x":11,"y":2,"step":1,"dir":2,"bornStage":7},{"id":11,"x":12,"y":2,"step":1,"dir":2,"bornStage":8},{"id":12,"x":12,"y":3,"step":3,"dir":3,"bornStage":8}],"activeIds":[7,11,10,12],"sockets":[[12,5],[11,2],[10,2],[12,6]],"solDirs":{"7":1,"11":3,"10":3,"12":2},"solStart":7,"winningStarters":[7],"hintRu":"Слайдер (∞) из (10,1) вправо через (↻) вниз — тяжёлая (3) нырнёт в южную галерею!","hintEn":"Slider (∞) from (10,1) turns down at (↻) — heavy (3) dives into the south gallery!"},{"num":10,"nameRu":"Спуск в галерею","nameEn":"Into the Gallery","rects":[[5,7,8,7]],"litRects":[[1,1,4,3],[5,1,6,3],[1,4,4,4],[7,1,7,4],[5,4,6,4],[8,1,8,5],[1,5,7,5],[1,1,8,5],[9,1,10,5],[11,1,12,5],[5,6,12,6],[5,7,8,7]],"addPieces":[{"x":7,"y":5,"step":1,"initDir":0},{"x":8,"y":6,"step":2,"initDir":0}],"startPieces":[{"id":0,"x":6,"y":1,"step":"slide","dir":3,"bornStage":1},{"id":1,"x":4,"y":2,"step":1,"dir":3,"bornStage":1},{"id":2,"x":5,"y":2,"step":1,"dir":3,"bornStage":2},{"id":3,"x":7,"y":4,"step":1,"dir":2,"bornStage":3},{"id":4,"x":6,"y":5,"step":1,"dir":2,"bornStage":3},{"id":5,"x":5,"y":1,"step":2,"dir":3,"bornStage":4},{"id":6,"x":6,"y":4,"step":"slide","dir":2,"bornStage":5},{"id":7,"x":12,"y":5,"step":"slide","dir":3,"bornStage":6},{"id":8,"x":8,"y":4,"step":1,"dir":0,"bornStage":6},{"id":9,"x":11,"y":5,"step":2,"dir":2,"bornStage":7},{"id":10,"x":10,"y":2,"step":1,"dir":3,"bornStage":7},{"id":11,"x":11,"y":2,"step":1,"dir":0,"bornStage":8},{"id":12,"x":12,"y":6,"step":3,"dir":2,"bornStage":8},{"id":13,"x":7,"y":5,"step":1,"dir":0,"bornStage":9},{"id":14,"x":8,"y":6,"step":2,"dir":0,"bornStage":9}],"activeIds":[7,9,13,14,4],"sockets":[[2,5],[11,3],[7,6],[10,6],[6,6]],"solDirs":{"7":3,"9":0,"13":2,"14":1,"4":2},"solStart":7,"winningStarters":[7],"hintRu":"Слайдер (∞) из (12,5) летит через весь центр, будит (2) вверх и реле (✦) вниз!","hintEn":"Slider (∞) at (12,5) races across center, kicking (2) up and relay (✦) down!"},{"num":11,"nameRu":"Угловой поворот","nameEn":"Corner Drift","rects":[[9,7,12,7]],"litRects":[[1,1,4,3],[5,1,6,3],[1,4,4,4],[7,1,7,4],[5,4,6,4],[8,1,8,5],[1,5,7,5],[1,1,8,5],[9,1,10,5],[11,1,12,5],[5,6,12,6],[5,7,8,7],[9,7,12,7]],"addPieces":[{"x":11,"y":6,"step":1,"initDir":3},{"x":11,"y":7,"step":1,"initDir":0}],"startPieces":[{"id":0,"x":6,"y":1,"step":"slide","dir":3,"bornStage":1},{"id":1,"x":4,"y":2,"step":1,"dir":3,"bornStage":1},{"id":2,"x":5,"y":2,"step":1,"dir":3,"bornStage":2},{"id":3,"x":7,"y":4,"step":1,"dir":2,"bornStage":3},{"id":4,"x":6,"y":6,"step":1,"dir":2,"bornStage":3},{"id":5,"x":5,"y":1,"step":2,"dir":3,"bornStage":4},{"id":6,"x":6,"y":4,"step":"slide","dir":2,"bornStage":5},{"id":7,"x":2,"y":5,"step":"slide","dir":3,"bornStage":6},{"id":8,"x":8,"y":4,"step":1,"dir":0,"bornStage":6},{"id":9,"x":11,"y":3,"step":2,"dir":0,"bornStage":7},{"id":10,"x":10,"y":2,"step":1,"dir":3,"bornStage":7},{"id":11,"x":11,"y":2,"step":1,"dir":0,"bornStage":8},{"id":12,"x":12,"y":6,"step":3,"dir":2,"bornStage":8},{"id":13,"x":7,"y":6,"step":1,"dir":2,"bornStage":9},{"id":14,"x":10,"y":6,"step":2,"dir":1,"bornStage":9},{"id":15,"x":11,"y":6,"step":1,"dir":3,"bornStage":10},{"id":16,"x":11,"y":7,"step":1,"dir":0,"bornStage":10}],"activeIds":[14,15,16,12],"sockets":[[12,6],[11,7],[12,7],[12,3]],"solDirs":{"14":1,"15":2,"16":1,"12":0},"solStart":14,"winningStarters":[14],"hintRu":"Стартуй с (2) в (10,6) вправо — тяжёлая (3) взлетит вверх по восточной стене!","hintEn":"Start at (10,6) going right — heavy (3) leaps straight up the east wall!"},{"num":12,"nameRu":"Южный портал","nameEn":"South Portal","rects":[[1,6,4,7]],"litRects":[[1,1,4,3],[5,1,6,3],[1,4,4,4],[7,1,7,4],[5,4,6,4],[8,1,8,5],[1,5,7,5],[1,1,8,5],[9,1,10,5],[11,1,12,5],[5,6,12,6],[5,7,8,7],[9,7,12,7],[1,6,4,7]],"addPieces":[{"x":3,"y":6,"step":1,"initDir":0},{"x":2,"y":6,"step":1,"initDir":0}],"startPieces":[{"id":0,"x":6,"y":1,"step":"slide","dir":3,"bornStage":1},{"id":1,"x":4,"y":2,"step":1,"dir":3,"bornStage":1},{"id":2,"x":5,"y":2,"step":1,"dir":3,"bornStage":2},{"id":3,"x":7,"y":4,"step":1,"dir":2,"bornStage":3},{"id":4,"x":6,"y":6,"step":1,"dir":2,"bornStage":3},{"id":5,"x":5,"y":1,"step":2,"dir":3,"bornStage":4},{"id":6,"x":6,"y":4,"step":"slide","dir":2,"bornStage":5},{"id":7,"x":2,"y":5,"step":"slide","dir":3,"bornStage":6},{"id":8,"x":8,"y":4,"step":1,"dir":0,"bornStage":6},{"id":9,"x":11,"y":3,"step":2,"dir":0,"bornStage":7},{"id":10,"x":10,"y":2,"step":1,"dir":3,"bornStage":7},{"id":11,"x":11,"y":2,"step":1,"dir":0,"bornStage":8},{"id":12,"x":12,"y":3,"step":3,"dir":0,"bornStage":8},{"id":13,"x":7,"y":6,"step":1,"dir":2,"bornStage":9},{"id":14,"x":12,"y":6,"step":2,"dir":1,"bornStage":9},{"id":15,"x":11,"y":7,"step":1,"dir":2,"bornStage":10},{"id":16,"x":12,"y":7,"step":1,"dir":0,"bornStage":10},{"id":17,"x":3,"y":6,"step":1,"dir":0,"bornStage":11},{"id":18,"x":2,"y":6,"step":1,"dir":0,"bornStage":11}],"activeIds":[13,4,17,18],"sockets":[[6,6],[3,6],[2,6],[2,7]],"solDirs":{"13":3,"4":3,"17":3,"18":2},"solStart":13,"winningStarters":[13],"hintRu":"Перебрось огонь с (7,6) сквозь портал (◈) прямо на западный берег!","hintEn":"Relay the flame from (7,6) through the portal (◈) straight to the west side!"},{"num":13,"nameRu":"Западная петля","nameEn":"West Loop","rects":[],"litRects":[[1,1,4,3],[5,1,6,3],[1,4,4,4],[7,1,7,4],[5,4,6,4],[8,1,8,5],[1,5,7,5],[1,1,8,5],[9,1,10,5],[11,1,12,5],[5,6,12,6],[5,7,8,7],[9,7,12,7],[1,6,4,7]],"addPieces":[{"x":3,"y":7,"step":"slide","initDir":0}],"startPieces":[{"id":0,"x":6,"y":1,"step":"slide","dir":3,"bornStage":1},{"id":1,"x":4,"y":2,"step":1,"dir":3,"bornStage":1},{"id":2,"x":5,"y":2,"step":1,"dir":3,"bornStage":2},{"id":3,"x":7,"y":4,"step":1,"dir":2,"bornStage":3},{"id":4,"x":3,"y":6,"step":1,"dir":3,"bornStage":3},{"id":5,"x":5,"y":1,"step":2,"dir":3,"bornStage":4},{"id":6,"x":6,"y":4,"step":"slide","dir":2,"bornStage":5},{"id":7,"x":2,"y":5,"step":"slide","dir":3,"bornStage":6},{"id":8,"x":8,"y":4,"step":1,"dir":0,"bornStage":6},{"id":9,"x":11,"y":3,"step":2,"dir":0,"bornStage":7},{"id":10,"x":10,"y":2,"step":1,"dir":3,"bornStage":7},{"id":11,"x":11,"y":2,"step":1,"dir":0,"bornStage":8},{"id":12,"x":12,"y":3,"step":3,"dir":0,"bornStage":8},{"id":13,"x":6,"y":6,"step":1,"dir":3,"bornStage":9},{"id":14,"x":12,"y":6,"step":2,"dir":1,"bornStage":9},{"id":15,"x":11,"y":7,"step":1,"dir":2,"bornStage":10},{"id":16,"x":12,"y":7,"step":1,"dir":0,"bornStage":10},{"id":17,"x":2,"y":6,"step":1,"dir":3,"bornStage":11},{"id":18,"x":2,"y":7,"step":1,"dir":2,"bornStage":11},{"id":19,"x":3,"y":7,"step":"slide","dir":0,"bornStage":12}],"activeIds":[7,17,4,19,18],"sockets":[[2,6],[5,6],[3,7],[2,7],[1,7]],"solDirs":{"7":2,"17":1,"4":2,"19":3,"18":3},"solStart":7,"winningStarters":[7],"hintRu":"Слайдер (∞) из (2,5) вниз запускает кольцо из 5 огоньков через портал (◈) и (↻)!","hintEn":"Slider (∞) at (2,5) kicks a 5-firefly loop through the portal (◈) and (↻)!"},{"num":14,"nameRu":"Квантовая переправа","nameEn":"Quantum Crossing","rects":[],"litRects":[[1,1,4,3],[5,1,6,3],[1,4,4,4],[7,1,7,4],[5,4,6,4],[8,1,8,5],[1,5,7,5],[1,1,8,5],[9,1,10,5],[11,1,12,5],[5,6,12,6],[5,7,8,7],[9,7,12,7],[1,6,4,7]],"addPieces":[{"x":8,"y":6,"step":2,"initDir":1}],"startPieces":[{"id":0,"x":6,"y":1,"step":"slide","dir":3,"bornStage":1},{"id":1,"x":4,"y":2,"step":1,"dir":3,"bornStage":1},{"id":2,"x":5,"y":2,"step":1,"dir":3,"bornStage":2},{"id":3,"x":7,"y":4,"step":1,"dir":2,"bornStage":3},{"id":4,"x":3,"y":7,"step":1,"dir":2,"bornStage":3},{"id":5,"x":5,"y":1,"step":2,"dir":3,"bornStage":4},{"id":6,"x":6,"y":4,"step":"slide","dir":2,"bornStage":5},{"id":7,"x":2,"y":6,"step":"slide","dir":2,"bornStage":6},{"id":8,"x":8,"y":4,"step":1,"dir":0,"bornStage":6},{"id":9,"x":11,"y":3,"step":2,"dir":0,"bornStage":7},{"id":10,"x":10,"y":2,"step":1,"dir":3,"bornStage":7},{"id":11,"x":11,"y":2,"step":1,"dir":0,"bornStage":8},{"id":12,"x":12,"y":3,"step":3,"dir":0,"bornStage":8},{"id":13,"x":6,"y":6,"step":1,"dir":3,"bornStage":9},{"id":14,"x":12,"y":6,"step":2,"dir":1,"bornStage":9},{"id":15,"x":11,"y":7,"step":1,"dir":2,"bornStage":10},{"id":16,"x":12,"y":7,"step":1,"dir":0,"bornStage":10},{"id":17,"x":5,"y":6,"step":1,"dir":1,"bornStage":11},{"id":18,"x":1,"y":7,"step":1,"dir":0,"bornStage":11},{"id":19,"x":2,"y":7,"step":"slide","dir":3,"bornStage":12},{"id":20,"x":8,"y":6,"step":2,"dir":1,"bornStage":13}],"activeIds":[20,13,17],"sockets":[[6,6],[3,6],[5,5]],"solDirs":{"20":3,"13":3,"17":0},"solStart":20,"winningStarters":[20],"hintRu":"Прыжок (2) из (8,6) влево: средняя (1) улетает в портал (◈), а ближняя (1) — вверх!","hintEn":"Leap (2) at (8,6) left: middle (1) warps via portal (◈), front (1) steps up!"},{"num":15,"nameRu":"Небесный экспресс","nameEn":"Sky Express","rects":[],"litRects":[[1,1,4,3],[5,1,6,3],[1,4,4,4],[7,1,7,4],[5,4,6,4],[8,1,8,5],[1,5,7,5],[1,1,8,5],[9,1,10,5],[11,1,12,5],[5,6,12,6],[5,7,8,7],[9,7,12,7],[1,6,4,7]],"addPieces":[{"x":4,"y":1,"step":1,"initDir":2}],"startPieces":[{"id":0,"x":6,"y":1,"step":"slide","dir":3,"bornStage":1},{"id":1,"x":4,"y":2,"step":1,"dir":3,"bornStage":1},{"id":2,"x":5,"y":2,"step":1,"dir":3,"bornStage":2},{"id":3,"x":7,"y":4,"step":1,"dir":2,"bornStage":3},{"id":4,"x":3,"y":7,"step":1,"dir":2,"bornStage":3},{"id":5,"x":5,"y":1,"step":2,"dir":3,"bornStage":4},{"id":6,"x":6,"y":4,"step":"slide","dir":2,"bornStage":5},{"id":7,"x":2,"y":6,"step":"slide","dir":2,"bornStage":6},{"id":8,"x":8,"y":4,"step":1,"dir":0,"bornStage":6},{"id":9,"x":11,"y":3,"step":2,"dir":0,"bornStage":7},{"id":10,"x":10,"y":2,"step":1,"dir":3,"bornStage":7},{"id":11,"x":11,"y":2,"step":1,"dir":0,"bornStage":8},{"id":12,"x":12,"y":3,"step":3,"dir":0,"bornStage":8},{"id":13,"x":3,"y":6,"step":1,"dir":3,"bornStage":9},{"id":14,"x":12,"y":6,"step":2,"dir":1,"bornStage":9},{"id":15,"x":11,"y":7,"step":1,"dir":2,"bornStage":10},{"id":16,"x":12,"y":7,"step":1,"dir":0,"bornStage":10},{"id":17,"x":5,"y":5,"step":1,"dir":0,"bornStage":11},{"id":18,"x":1,"y":7,"step":1,"dir":0,"bornStage":11},{"id":19,"x":2,"y":7,"step":"slide","dir":3,"bornStage":12},{"id":20,"x":6,"y":6,"step":2,"dir":3,"bornStage":13},{"id":21,"x":4,"y":1,"step":1,"dir":2,"bornStage":14}],"activeIds":[21,5,0],"sockets":[[5,1],[7,1],[8,1]],"solDirs":{"21":1,"5":1,"0":1},"solStart":21,"winningStarters":[21],"hintRu":"Верхняя трасса! (4,1) вправо → (2) прыгает в (7,1) → слайдер (∞) летит в (8,1)!","hintEn":"Sky highway! (4,1) right → (2) leaps to (7,1) → slider (∞) glides into (8,1)!"},{"num":16,"nameRu":"Большой праздник света","nameEn":"Grand Lantern Finale","rects":[],"litRects":[[1,1,4,3],[5,1,6,3],[1,4,4,4],[7,1,7,4],[5,4,6,4],[8,1,8,5],[1,5,7,5],[1,1,8,5],[9,1,10,5],[11,1,12,5],[5,6,12,6],[5,7,8,7],[9,7,12,7],[1,6,4,7]],"addPieces":[{"x":11,"y":5,"step":"slide","initDir":3},{"x":10,"y":6,"step":1,"initDir":0}],"startPieces":[{"id":0,"x":8,"y":1,"step":"slide","dir":0,"bornStage":1},{"id":1,"x":4,"y":2,"step":1,"dir":3,"bornStage":1},{"id":2,"x":5,"y":2,"step":1,"dir":3,"bornStage":2},{"id":3,"x":7,"y":4,"step":1,"dir":2,"bornStage":3},{"id":4,"x":3,"y":7,"step":1,"dir":2,"bornStage":3},{"id":5,"x":7,"y":1,"step":2,"dir":1,"bornStage":4},{"id":6,"x":6,"y":4,"step":"slide","dir":2,"bornStage":5},{"id":7,"x":2,"y":6,"step":"slide","dir":2,"bornStage":6},{"id":8,"x":8,"y":4,"step":1,"dir":0,"bornStage":6},{"id":9,"x":11,"y":3,"step":2,"dir":0,"bornStage":7},{"id":10,"x":10,"y":2,"step":1,"dir":3,"bornStage":7},{"id":11,"x":11,"y":2,"step":1,"dir":0,"bornStage":8},{"id":12,"x":12,"y":3,"step":3,"dir":0,"bornStage":8},{"id":13,"x":3,"y":6,"step":1,"dir":3,"bornStage":9},{"id":14,"x":12,"y":6,"step":2,"dir":1,"bornStage":9},{"id":15,"x":11,"y":7,"step":1,"dir":2,"bornStage":10},{"id":16,"x":12,"y":7,"step":1,"dir":0,"bornStage":10},{"id":17,"x":5,"y":5,"step":1,"dir":0,"bornStage":11},{"id":18,"x":1,"y":7,"step":1,"dir":0,"bornStage":11},{"id":19,"x":2,"y":7,"step":"slide","dir":3,"bornStage":12},{"id":20,"x":6,"y":6,"step":2,"dir":3,"bornStage":13},{"id":21,"x":5,"y":1,"step":1,"dir":1,"bornStage":14},{"id":22,"x":11,"y":5,"step":"slide","dir":3,"bornStage":15},{"id":23,"x":10,"y":6,"step":1,"dir":0,"bornStage":15}],"activeIds":[11,10,9,22,14,23],"sockets":[[10,2],[10,3],[11,5],[12,6],[10,6],[10,7]],"solDirs":{"11":3,"10":2,"9":2,"22":1,"14":3,"23":2},"solStart":11,"winningStarters":[11],"hintRu":"ФИНАЛ 16/16! Начни с (11,2) влево — искра (✦) и поворот (↻) зажгут все 6 финальных фонариков!","hintEn":"FINALE 16/16! Start at (11,2) left — spark (✦) and turn (↻) light all 6 final lanterns!"}]};
   const GRID = MAP.grid;
   const GRID_W = MAP.w;
   const GRID_H = MAP.h;
@@ -304,7 +306,7 @@
       missToast: (c, t) => `Зажглось ${c} из ${t} — попробуй чуть иначе`,
       starterSet: '★ ПЕРВЫЙ',
       winTitle: 'ВЕСЬ ДВОР СВЕТИТСЯ!',
-      winDesc: 'Одна живая цепочка выросла от 1 огонька до 7 и зажгла каждый фонарик!',
+      winDesc: 'Одна живая цепочка выросла от 1 огонька до 24 и зажгла все 16 этапов большого двора!',
       playAgain: '⟳ Играть снова',
       replayLast: '↺ Финал',
       relayPop: '✦ ИСКРА',
@@ -333,7 +335,7 @@
       missToast: (c, t) => `${c} of ${t} lit — tweak and try again`,
       starterSet: '★ FIRST',
       winTitle: 'ALL LANTERNS LIT!',
-      winDesc: 'One continuous chain grew from 1 firefly to 7 and lit the entire yard!',
+      winDesc: 'One continuous chain grew from 1 firefly to 24 and lit all 16 stages of the entire yard!',
       playAgain: '⟳ Play again',
       replayLast: '↺ Replay finale',
       relayPop: '✦ SPARK',
@@ -371,6 +373,7 @@
     lantern() { this.tone(587.33, 0.18, 'sine', 0.11, 1.25); }
     expand() { [392, 493.88, 587.33, 783.99].forEach((f, i) => setTimeout(() => this.tone(f, 0.45, 'sine', 0.1, 1.02), i * 75)); this.haptic(26); }
     miss() { this.tone(240, 0.22, 'sine', 0.07, 0.65); this.haptic(16); }
+    portal() { this.tone(420, 0.16, 'sine', 0.1, 2.2); this.tone(820, 0.14, 'triangle', 0.06, 0.65); }
     pick() { this.tone(680, 0.1, 'sine', 0.09, 1.4); }
   }
   const sfx = new Synth();
@@ -385,6 +388,7 @@
   let litMask = [];
   let lightLevel = [];
   let activeSockets = new Set();
+  let activeIds = new Set();
   let pieces = [];
   let stageSnap = null;
   let preSalvoSnap = null;
@@ -447,6 +451,14 @@
   }
   function isLitCell(x, y) { return x >= 0 && x < GRID_W && y >= 0 && y < GRID_H && litMask[y][x] && GRID[y][x] !== '#'; }
   function pieceAt(x, y, excl = -1, list = pieces) { return list.find(p => p.id !== excl && p.x === x && p.y === y) || null; }
+  function activePieceAt(x, y) { return pieces.find(p => activeIds.has(p.id) && p.x === x && p.y === y) || null; }
+  function findPortalDest(ch, fx, fy) {
+    const tgt = PORTAL_PAIR[ch]; if (!tgt) return null;
+    for (let y = 0; y < GRID_H; y++) for (let x = 0; x < GRID_W; x++) {
+      if (GRID[y][x] === tgt && !(x === fx && y === fy)) return { x, y };
+    }
+    return null;
+  }
   function showToast(msg) { toastEl.textContent = msg; toastEl.classList.add('show'); toastTimer = 2.4; }
 
   function snap() {
@@ -469,7 +481,7 @@
     for (let y = 0; y < GRID_H; y++) for (let x = 0; x < GRID_W; x++) {
       if (GRID[y][x] !== '#') { total++; if (litMask[y][x]) lit++; }
     }
-    return Math.min(95, Math.round(((lit / Math.max(1, total)) * 0.65 + (stageIdx / STAGES.length) * 0.35) * 100));
+    return Math.min(98, Math.round(((lit / Math.max(1, total)) * 0.62 + (stageIdx / STAGES.length) * 0.36) * 100));
   }
 
   function updateZoomLabel() {
@@ -480,6 +492,15 @@
     let minX = GRID_W, maxX = -1, minY = GRID_H, maxY = -1;
     if (overviewMode) {
       minX = 0; maxX = GRID_W - 1; minY = 0; maxY = GRID_H - 1;
+    } else if (stageIdx >= 6) {
+      pieces.forEach(p => {
+        if (activeIds.has(p.id)) { minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x); minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y); }
+      });
+      STAGES[stageIdx].sockets.forEach(([x, y]) => {
+        minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+      });
+      minX = Math.max(0, minX - 1); maxX = Math.min(GRID_W - 1, maxX + 1);
+      minY = Math.max(0, minY - 1); maxY = Math.min(GRID_H - 1, maxY + 1);
     } else {
       for (let y = 0; y < GRID_H; y++) for (let x = 0; x < GRID_W; x++) {
         if (litMask[y]?.[x]) { minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y); }
@@ -519,12 +540,13 @@
     lightLevel = makeGrid(0);
     for (let y = 0; y < GRID_H; y++) for (let x = 0; x < GRID_W; x++) if (litMask[y][x]) lightLevel[y][x] = 1;
     activeSockets = new Set(s0.sockets.map(([x, y]) => `${x},${y}`));
+    activeIds = new Set(s0.activeIds || [0]);
     pieces = s0.addPieces.map((ap, i) => ({
       id: i, x: ap.x, y: ap.y, rx: ap.x, ry: ap.y,
       step: ap.step, dir: ap.initDir, rAngle: ORTHO[ap.initDir].angle,
       bornStage: 0, scale: 1, flash: 0, z: 0, anim: null, wakeGlow: 0.9,
     }));
-    starterId = 0; undoStack = [];
+    starterId = s0.solStart || 0; undoStack = [];
     stageSnap = snap(); preSalvoSnap = null;
     computeCamera(true, false);
     updateUI();
@@ -543,20 +565,26 @@
     const st = STAGES[stageIdx];
     litMask = buildMask(st.litRects);
     activeSockets = new Set(st.sockets.map(([x, y]) => `${x},${y}`));
+    activeIds = new Set(st.activeIds || pieces.map(p => p.id));
 
     pieces.forEach(p => {
-      wavesFx.push({ x: p.x, y: p.y, r: 0.2, maxR: 5.0, color: '#ffc857', life: 1 });
-      spawnBurst(p.x, p.y, '#5be8a6', 12);
+      if (activeIds.has(p.id)) {
+        wavesFx.push({ x: p.x, y: p.y, r: 0.2, maxR: 3.8, color: '#ffc857', life: 1 });
+        spawnBurst(p.x, p.y, '#5be8a6', 10);
+      }
     });
     st.addPieces.forEach(ap => {
+      const nid = pieces.length;
       pieces.push({
-        id: pieces.length, x: ap.x, y: ap.y, rx: ap.x, ry: ap.y,
+        id: nid, x: ap.x, y: ap.y, rx: ap.x, ry: ap.y,
         step: ap.step, dir: ap.initDir, rAngle: ORTHO[ap.initDir].angle,
         bornStage: stageIdx, scale: 1.4, flash: 0.9, z: 0.35, anim: null, wakeGlow: 1.3,
       });
+      activeIds.add(nid);
       wavesFx.push({ x: ap.x, y: ap.y, r: 0.15, maxR: 2.1, color: '#56e8ff', life: 1 });
-      spawnBurst(ap.x, ap.y, '#56e8ff', 14);
+      spawnBurst(ap.x, ap.y, '#56e8ff', 12);
     });
+    if (!activeIds.has(starterId)) starterId = [...activeIds][0];
 
     hitNodes = new Set(); undoStack = [];
     stageSnap = snap();
@@ -567,29 +595,31 @@
   }
 
   function simulateSalvo(startId) {
-    const simPs = pieces.map(p => ({ id: p.id, x: p.x, y: p.y, dir: p.dir, step: p.step }));
+    const simPs = pieces.map(p => ({ id: p.id, x: p.x, y: p.y, dir: p.dir, step: p.step, active: activeIds.has(p.id) }));
     const simPieceAt = (x, y, excl = -1) => simPs.find(q => q.id !== excl && q.x === x && q.y === y) || null;
     const visited = new Set(), steps = [], links = [];
 
     function execP(p) {
-      if (!p || visited.has(p.id)) return;
+      if (!p || !p.active || visited.has(p.id)) return;
       visited.add(p.id);
       const sx = p.x, sy = p.y;
-      let cx = p.x, cy = p.y, d = p.dir, rotHits = 0;
-      const waypoints = [{ x: sx, y: sy }], hitEvents = [], splitHits = [];
+      let cx = p.x, cy = p.y, d = p.dir, rotHits = 0, portalHits = 0;
+      const waypoints = [{ x: sx, y: sy, warp: false }], hitEvents = [], splitHits = [];
       const myStep = { id: p.id, fromX: sx, fromY: sy, toX: sx, toY: sy, waypoints, hitEvents, dirAfter: d, endedInSocket: false };
       steps.push(myStep);
 
       if (p.step === 'slide') {
         let guard = 0;
-        while (guard++ < 48) {
+        while (guard++ < 60) {
           const dv = ORTHO[d], nx = cx + dv.dx, ny = cy + dv.dy;
           if (!isLitCell(nx, ny)) break;
           const blk = simPieceAt(nx, ny, p.id);
           if (blk) {
-            links.push({ x1: cx, y1: cy, x2: blk.x, y2: blk.y, col: '#56e8ff' });
-            hitEvents.push({ type: 'trigger', x: cx + (blk.x - cx) * 0.45, y: cy + (blk.y - cy) * 0.45, targetId: blk.id, hitX: blk.x, hitY: blk.y });
-            execP(blk);
+            if (blk.active) {
+              links.push({ x1: cx, y1: cy, x2: blk.x, y2: blk.y, col: '#56e8ff' });
+              hitEvents.push({ type: 'trigger', x: cx + (blk.x - cx) * 0.45, y: cy + (blk.y - cy) * 0.45, targetId: blk.id, hitX: blk.x, hitY: blk.y });
+              execP(blk);
+            }
             if (simPieceAt(nx, ny, p.id)) break;
           }
           cx = nx; cy = ny;
@@ -598,10 +628,26 @@
           else if ((ch === 'r' || ch === 'l') && rotHits < 6) {
             d = ch === 'r' ? (d + 1) % 4 : (d + 3) % 4; rotHits++;
             hitEvents.push({ type: 'rot', x: cx, y: cy, newDir: d });
-            waypoints.push({ x: cx, y: cy });
+            waypoints.push({ x: cx, y: cy, warp: false });
+          } else if (PORTAL_PAIR[ch] && portalHits < 4) {
+            const dest = findPortalDest(ch, cx, cy);
+            if (dest && isLitCell(dest.x, dest.y)) {
+              const dblk = simPieceAt(dest.x, dest.y, p.id);
+              if (dblk && dblk.active) {
+                links.push({ x1: dest.x, y1: dest.y, x2: dblk.x, y2: dblk.y, col: PORTAL_COLOR[ch] });
+                hitEvents.push({ type: 'trigger', x: cx, y: cy, targetId: dblk.id, hitX: dblk.x, hitY: dblk.y });
+                execP(dblk);
+              }
+              if (simPieceAt(dest.x, dest.y, p.id)) break;
+              waypoints.push({ x: cx, y: cy, warp: false });
+              hitEvents.push({ type: 'portal', x: cx, y: cy, destX: dest.x, destY: dest.y, col: PORTAL_COLOR[ch] });
+              cx = dest.x; cy = dest.y;
+              waypoints.push({ x: cx, y: cy, warp: true });
+              portalHits++;
+            }
           }
         }
-        waypoints.push({ x: cx, y: cy });
+        waypoints.push({ x: cx, y: cy, warp: false });
       } else {
         const dv = ORTHO[d]; let blocked = false;
         for (let k = 1; k <= p.step; k++) {
@@ -609,9 +655,11 @@
           if (!isLitCell(nx, ny)) { blocked = true; break; }
           const blk = simPieceAt(nx, ny, p.id);
           if (blk) {
-            links.push({ x1: cx, y1: cy, x2: blk.x, y2: blk.y, col: '#56e8ff' });
-            hitEvents.push({ type: 'trigger', x: cx + (blk.x - cx) * 0.45, y: cy + (blk.y - cy) * 0.45, targetId: blk.id, hitX: blk.x, hitY: blk.y });
-            execP(blk);
+            if (blk.active) {
+              links.push({ x1: cx, y1: cy, x2: blk.x, y2: blk.y, col: '#56e8ff' });
+              hitEvents.push({ type: 'trigger', x: cx + (blk.x - cx) * 0.45, y: cy + (blk.y - cy) * 0.45, targetId: blk.id, hitX: blk.x, hitY: blk.y });
+              execP(blk);
+            }
             if (simPieceAt(nx, ny, p.id)) { blocked = true; break; }
           }
         }
@@ -620,14 +668,31 @@
           const ch = GRID[cy][cx];
           if (ch === 's') { splitHits.push({ x: cx, y: cy }); hitEvents.push({ type: 'split', x: cx, y: cy }); }
           else if (ch === 'r' || ch === 'l') { d = ch === 'r' ? (d + 1) % 4 : (d + 3) % 4; hitEvents.push({ type: 'rot', x: cx, y: cy, newDir: d }); }
+          else if (PORTAL_PAIR[ch]) {
+            const dest = findPortalDest(ch, cx, cy);
+            if (dest && isLitCell(dest.x, dest.y)) {
+              const dblk = simPieceAt(dest.x, dest.y, p.id);
+              if (dblk && dblk.active) {
+                links.push({ x1: dest.x, y1: dest.y, x2: dblk.x, y2: dblk.y, col: PORTAL_COLOR[ch] });
+                hitEvents.push({ type: 'trigger', x: cx, y: cy, targetId: dblk.id, hitX: dblk.x, hitY: dblk.y });
+                execP(dblk);
+              }
+              if (!simPieceAt(dest.x, dest.y, p.id)) {
+                waypoints.push({ x: cx, y: cy, warp: false });
+                hitEvents.push({ type: 'portal', x: cx, y: cy, destX: dest.x, destY: dest.y, col: PORTAL_COLOR[ch] });
+                cx = dest.x; cy = dest.y;
+                waypoints.push({ x: cx, y: cy, warp: true });
+              }
+            }
+          }
         }
-        waypoints.push({ x: cx, y: cy });
+        waypoints.push({ x: cx, y: cy, warp: false });
       }
       p.x = cx; p.y = cy; myStep.toX = cx; myStep.toY = cy; myStep.dirAfter = d;
       myStep.endedInSocket = activeSockets.has(`${cx},${cy}`);
       for (const sh of splitHits) for (const nd of ORTHO) {
         const nb = simPieceAt(sh.x + nd.dx, sh.y + nd.dy, p.id);
-        if (nb && !visited.has(nb.id)) {
+        if (nb && nb.active && !visited.has(nb.id)) {
           links.push({ x1: sh.x, y1: sh.y, x2: nb.x, y2: nb.y, col: '#c592ff' });
           hitEvents.push({ type: 'trigger', x: sh.x, y: sh.y, targetId: nb.id, hitX: nb.x, hitY: nb.y });
           execP(nb);
@@ -635,11 +700,11 @@
       }
     }
 
-    execP(simPs[startId] || simPs[0]);
+    execP(simPs.find(q => q.id === startId && q.active) || simPs.find(q => q.active));
     const landed = new Set();
-    simPs.forEach(q => { if (activeSockets.has(`${q.x},${q.y}`)) landed.add(`${q.x},${q.y}`); });
+    simPs.forEach(q => { if (q.active && activeSockets.has(`${q.x},${q.y}`)) landed.add(`${q.x},${q.y}`); });
     return { steps, links, chain: steps.length, nodesCount: landed.size, totalNodes: activeSockets.size,
-      allFilled: landed.size === activeSockets.size && activeSockets.size === pieces.length && steps.length === pieces.length };
+      allFilled: landed.size === activeSockets.size && activeSockets.size === activeIds.size && steps.length === activeIds.size };
   }
 
   function updateUI() {
@@ -713,9 +778,13 @@
   function buildSegments(wps) {
     const segs = []; let totalLen = 0;
     for (let i = 0; i < wps.length - 1; i++) {
+      if (wps[i + 1].warp) {
+        segs.push({ x1: wps[i].x, y1: wps[i].y, x2: wps[i + 1].x, y2: wps[i + 1].y, len: 0.08, startDist: totalLen, warp: true });
+        totalLen += 0.08; continue;
+      }
       const len = Math.abs(wps[i + 1].x - wps[i].x) + Math.abs(wps[i + 1].y - wps[i].y);
       if (len < 0.001) continue;
-      segs.push({ x1: wps[i].x, y1: wps[i].y, x2: wps[i + 1].x, y2: wps[i + 1].y, len, startDist: totalLen });
+      segs.push({ x1: wps[i].x, y1: wps[i].y, x2: wps[i + 1].x, y2: wps[i + 1].y, len, startDist: totalLen, warp: false });
       totalLen += len;
     }
     return { segs, totalLen };
@@ -768,6 +837,12 @@
     } else if (ev.type === 'rot' && p) {
       p.dir = ev.newDir; p.rAngle = ORTHO[ev.newDir].angle;
       spawnBurst(ev.x, ev.y, '#ffd573', 9); sfx.rotate();
+    } else if (ev.type === 'portal' && p) {
+      wavesFx.push({ x: ev.x, y: ev.y, r: 0.15, maxR: 1.3, color: ev.col, life: 1 });
+      wavesFx.push({ x: ev.destX, y: ev.destY, r: 0.15, maxR: 1.4, color: ev.col, life: 1 });
+      spawnBurst(ev.x, ev.y, ev.col, 12); spawnBurst(ev.destX, ev.destY, ev.col, 14);
+      if (p.anim) { p.anim.lastTrailX = ev.destX; p.anim.lastTrailY = ev.destY; }
+      sfx.portal();
     } else if (ev.type === 'trigger' && salvoState && !salvoState.triggered.has(ev.targetId)) {
       const entry = salvoState.stepMap.get(ev.targetId);
       if (entry) {
@@ -809,6 +884,16 @@
   }
 
   function drawFirefly(p, cx, cy, r, s) {
+    const isAct = activeIds.has(p.id);
+    if (!isAct) {
+      ctx.save(); ctx.translate(cx, cy);
+      ctx.fillStyle = 'rgba(91,232,166,0.16)';
+      ctx.beginPath(); ctx.arc(0, 0, r * 1.18, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#1d4f40'; ctx.strokeStyle = 'rgba(121,245,186,0.72)'; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.arc(0, 0, r * 0.78, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#d4ffeb'; ctx.beginPath(); ctx.arc(0, 0, r * 0.24, 0, Math.PI * 2); ctx.fill();
+      ctx.restore(); return;
+    }
     const isStart = p.id === starterId;
     const bob = Math.sin(timeNow * 3.2 + p.id * 1.4) * (p.anim ? 0 : s * 0.025);
     ctx.save();
@@ -854,6 +939,12 @@
       const rr = r * 0.36;
       ctx.moveTo(-r + rr, -r); ctx.arcTo(r, -r, r, r, rr); ctx.arcTo(r, r, -r, r, rr);
       ctx.arcTo(-r, r, -r, -r, rr); ctx.arcTo(-r, -r, r, -r, rr); ctx.closePath();
+    } else if (p.step >= 3) {
+      for (let i = 0; i < 8; i++) {
+        const a = i * Math.PI / 4 + Math.PI / 8;
+        if (i === 0) ctx.moveTo(Math.cos(a) * r * 1.04, Math.sin(a) * r * 1.04); else ctx.lineTo(Math.cos(a) * r * 1.04, Math.sin(a) * r * 1.04);
+      }
+      ctx.closePath();
     } else {
       ctx.arc(0, 0, r, 0, Math.PI * 2);
     }
@@ -861,6 +952,7 @@
     const g = ctx.createRadialGradient(-r * 0.25, -r * 0.3, r * 0.1, 0, 0, r);
     if (isStart) { g.addColorStop(0, '#ffe184'); g.addColorStop(1, '#c9621a'); }
     else if (p.step === 'slide') { g.addColorStop(0, '#78f2ff'); g.addColorStop(1, '#1c6d8c'); }
+    else if (p.step >= 3) { g.addColorStop(0, '#d2a6ff'); g.addColorStop(1, '#58288a'); }
     else if (p.step === 2) { g.addColorStop(0, '#ffd470'); g.addColorStop(1, '#8c5d14'); }
     else { g.addColorStop(0, '#8fb8ff'); g.addColorStop(1, '#2b477a'); }
     ctx.fillStyle = g;
@@ -889,6 +981,10 @@
     } else if (p.step === 2) {
       [r * 0.04, r * 0.3].forEach(ox => {
         ctx.beginPath(); ctx.moveTo(ox - r * 0.12, -r * 0.22); ctx.lineTo(ox + r * 0.14, 0); ctx.lineTo(ox - r * 0.12, r * 0.22); ctx.stroke();
+      });
+    } else if (p.step >= 3) {
+      [-r * 0.08, r * 0.16, r * 0.38].forEach(ox => {
+        ctx.beginPath(); ctx.moveTo(ox - r * 0.1, -r * 0.2); ctx.lineTo(ox + r * 0.11, 0); ctx.lineTo(ox - r * 0.1, r * 0.2); ctx.stroke();
       });
     } else {
       ctx.beginPath(); ctx.moveTo(r * 0.08, -r * 0.26); ctx.lineTo(r * 0.4, 0); ctx.lineTo(r * 0.08, r * 0.26); ctx.stroke();
@@ -952,11 +1048,14 @@
           let seg = an.segs[an.segs.length - 1];
           for (const sg of an.segs) if (cl <= sg.startDist + sg.len) { seg = sg; break; }
           const f = seg.len > 0 ? Math.max(0, Math.min(1, (cl - seg.startDist) / seg.len)) : 1;
-          p.rx = seg.x1 + (seg.x2 - seg.x1) * f; p.ry = seg.y1 + (seg.y2 - seg.y1) * f;
-          p.dir = Math.abs(seg.x2 - seg.x1) >= Math.abs(seg.y2 - seg.y1) ? (seg.x2 >= seg.x1 ? 1 : 3) : (seg.y2 >= seg.y1 ? 2 : 0);
-          if (Math.hypot(p.rx - an.lastTrailX, p.ry - an.lastTrailY) >= 0.09) {
-            travelTrails.push({ x1: an.lastTrailX, y1: an.lastTrailY, x2: p.rx, y2: p.ry, col: an.col, life: 1 });
-            an.lastTrailX = p.rx; an.lastTrailY = p.ry;
+          if (seg.warp) { p.rx = seg.x2; p.ry = seg.y2; an.lastTrailX = p.rx; an.lastTrailY = p.ry; }
+          else {
+            p.rx = seg.x1 + (seg.x2 - seg.x1) * f; p.ry = seg.y1 + (seg.y2 - seg.y1) * f;
+            p.dir = Math.abs(seg.x2 - seg.x1) >= Math.abs(seg.y2 - seg.y1) ? (seg.x2 >= seg.x1 ? 1 : 3) : (seg.y2 >= seg.y1 ? 2 : 0);
+            if (Math.hypot(p.rx - an.lastTrailX, p.ry - an.lastTrailY) >= 0.09) {
+              travelTrails.push({ x1: an.lastTrailX, y1: an.lastTrailY, x2: p.rx, y2: p.ry, col: an.col, life: 1 });
+              an.lastTrailX = p.rx; an.lastTrailY = p.ry;
+            }
           }
         }
         an.st.hitEvents.forEach((ev, ei) => {
@@ -1002,7 +1101,8 @@
     if (shake > 0) ctx.translate((Math.random() - 0.5) * shake * 2, (Math.random() - 0.5) * shake * 2);
     const s = cam.zoom;
 
-    // 1. Cozy Night Yard Tiles & Lanterns (zero shadowBlur!)
+    // 1. Cozy Night Yard Tiles, Portals & Lanterns (zero shadowBlur!)
+    const portalPairs = {};
     for (let y = 0; y < GRID_H; y++) for (let x = 0; x < GRID_W; x++) {
       const px = toScreenX(x), py = toScreenY(y);
       if (px + s < -2 || px > viewW + 2 || py + s < -2 || py > viewH + 2) continue;
@@ -1030,6 +1130,19 @@
         ctx.beginPath(); ctx.arc(0, 0, s * 0.34, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#fff3cf'; ctx.font = `900 ${Math.round(s * 0.4)}px 'Segoe UI', system-ui, sans-serif`;
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(ch === 'r' ? '↻' : '↺', 0, 1);
+        ctx.restore();
+      } else if (PORTAL_PAIR[ch]) {
+        const col = PORTAL_COLOR[ch];
+        const key = [ch, PORTAL_PAIR[ch]].sort().join('');
+        (portalPairs[key] ||= []).push({ x, y, col });
+        ctx.save(); ctx.translate(cx, cy); ctx.globalAlpha = 0.28 + 0.72 * lv;
+        ctx.fillStyle = 'rgba(86,232,255,0.12)'; ctx.strokeStyle = col; ctx.lineWidth = Math.max(2, s * 0.044);
+        ctx.beginPath(); ctx.arc(0, 0, s * 0.34, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.setLineDash([4, 4]); ctx.rotate(timeNow * 1.4);
+        ctx.beginPath(); ctx.arc(0, 0, s * 0.22, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]); ctx.fillStyle = '#fff';
+        ctx.font = `900 ${Math.round(s * 0.26)}px 'Segoe UI', system-ui, sans-serif`;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('◈', 0, 0.5);
         ctx.restore();
       } else if (ch === 's') {
         ctx.save(); ctx.translate(cx, cy); ctx.globalAlpha = 0.22 + 0.78 * lv;
@@ -1070,8 +1183,18 @@
       }
     }
 
-    // Soft light pools around lit fireflies
+    Object.values(portalPairs).forEach(pair => {
+      if (pair.length !== 2) return;
+      ctx.save(); ctx.strokeStyle = pair[0].col; ctx.globalAlpha = 0.22; ctx.lineWidth = 2; ctx.setLineDash([5, 7]);
+      ctx.beginPath();
+      ctx.moveTo(toScreenX(pair[0].x + 0.5), toScreenY(pair[0].y + 0.5));
+      ctx.lineTo(toScreenX(pair[1].x + 0.5), toScreenY(pair[1].y + 0.5));
+      ctx.stroke(); ctx.restore();
+    });
+
+    // Soft light pools around lit active fireflies
     pieces.forEach(p => {
+      if (!activeIds.has(p.id)) return;
       const cx = toScreenX(p.rx + 0.5), cy = toScreenY(p.ry + 0.5);
       ctx.fillStyle = p.id === starterId ? 'rgba(255,190,85,0.09)' : 'rgba(86,232,255,0.05)';
       ctx.beginPath(); ctx.arc(cx, cy, s * 1.25, 0, Math.PI * 2); ctx.fill();
@@ -1087,7 +1210,7 @@
           ctx.save(); ctx.strokeStyle = col; ctx.globalAlpha = 0.85;
           ctx.lineWidth = Math.max(2.8, s * 0.068); ctx.setLineDash([s * 0.14, s * 0.08]); ctx.lineDashOffset = -timeNow * 40;
           ctx.beginPath();
-          st.waypoints.forEach((wp, wi) => { const wx = toScreenX(wp.x + 0.5), wy = toScreenY(wp.y + 0.5); if (wi === 0) ctx.moveTo(wx, wy); else ctx.lineTo(wx, wy); });
+          st.waypoints.forEach((wp, wi) => { const wx = toScreenX(wp.x + 0.5), wy = toScreenY(wp.y + 0.5); if (wi === 0 || wp.warp) ctx.moveTo(wx, wy); else ctx.lineTo(wx, wy); });
           ctx.stroke(); ctx.setLineDash([]);
           const last = st.waypoints[st.waypoints.length - 1];
           const ex = toScreenX(last.x + 0.5), ey = toScreenY(last.y + 0.5);
@@ -1214,7 +1337,7 @@
       const t = e.touches[0];
       const px = t.clientX - rect.left, py = t.clientY - rect.top;
       const { gx, gy } = cellAtLocal(px, py);
-      const p = !isLaunching ? pieceAt(gx, gy) : null;
+      const p = !isLaunching ? activePieceAt(gx, gy) : null;
       touchDrag = { id: t.identifier, startX: px, startY: py, lastX: px, lastY: py, curX: px, curY: py, moved: false, pieceId: p ? p.id : null, swipeDir: null };
       if (p) holdState = { id: t.identifier, pieceId: p.id, elapsed: 0, fired: false, source: 'touch' };
     }
@@ -1306,7 +1429,7 @@
     const rect = canvas.getBoundingClientRect();
     const px = e.clientX - rect.left, py = e.clientY - rect.top;
     const { gx, gy } = cellAtLocal(px, py);
-    const p = !isLaunching ? pieceAt(gx, gy) : null;
+    const p = !isLaunching ? activePieceAt(gx, gy) : null;
     if (e.button === 1 && p) {
       e.preventDefault(); starterId = p.id; updateUI(); fireSalvo(false); return;
     }
@@ -1379,8 +1502,9 @@
   document.getElementById('btnHint').addEventListener('click', () => {
     if (isLaunching) return;
     const st = STAGES[stageIdx]; hintUsedOnStage = true; starterId = st.solStart;
-    const wrong = pieces.find((p, i) => p.dir !== st.solDirs[i]);
-    if (wrong) { undoStack.push({ id: wrong.id, prevDir: wrong.dir }); wrong.dir = st.solDirs[wrong.id]; wrong.scale = 1.25; wrong.flash = 0.85; }
+    const solMap = st.solDirs;
+    const wrong = pieces.find(p => activeIds.has(p.id) && p.dir !== solMap[String(p.id)]);
+    if (wrong) { undoStack.push({ id: wrong.id, prevDir: wrong.dir }); wrong.dir = solMap[String(wrong.id)]; wrong.scale = 1.25; wrong.flash = 0.85; }
     sfx.pick(); updateUI();
   });
   document.getElementById('btnLang').addEventListener('click', () => { save.lang = save.lang === 'ru' ? 'en' : 'ru'; persist(); sfx.pick(); updateUI(); });
