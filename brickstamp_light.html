@@ -2,28 +2,26 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>BRICKSTAMP — Световой Реактор</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>BRICKSTAMP — Светлячки</title>
 <style>
   :root {
-    --bg1: #0b162a;
-    --bg2: #03060d;
-    --panel: rgba(9, 16, 30, 0.94);
-    --border: rgba(76, 232, 255, 0.22);
-    --text: #eef5ff;
-    --muted: #86a0c4;
-    --accent: #4cf0ff;
-    --gold: #ffc44d;
-    --ok: #4ce399;
-    --danger: #ff5b6e;
-    --violet: #b77cff;
+    --bg1: #162238;
+    --bg2: #070c16;
+    --panel: rgba(14, 22, 38, 0.92);
+    --border: rgba(255, 214, 128, 0.24);
+    --text: #fff7e6;
+    --muted: #a6b4cc;
+    --gold: #ffc857;
+    --accent: #56e8ff;
+    --ok: #5be8a6;
+    --warm: #ff9a4d;
   }
 
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
   html, body {
-    margin: 0; padding: 0; width: 100%; height: 100%;
-    height: 100dvh;
-    background: radial-gradient(ellipse at 50% 0%, var(--bg1) 0%, var(--bg2) 72%);
+    margin: 0; padding: 0; width: 100%; height: 100%; height: 100dvh;
+    background: radial-gradient(ellipse at 50% 10%, var(--bg1) 0%, var(--bg2) 74%);
     color: var(--text);
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     overflow: hidden;
@@ -32,308 +30,231 @@
   }
   body.mobile-preview {
     display: flex; align-items: center; justify-content: center;
-    background: radial-gradient(circle at 50% 45%, #122038 0%, #04070d 75%);
+    background: radial-gradient(circle at 50% 45%, #1b2842 0%, #05080f 75%);
   }
   body.mobile-preview .app {
     position: relative; inset: auto;
     width: 400px; max-width: 100vw; height: min(820px, 97dvh);
-    border-radius: 34px; border: 3px solid rgba(76, 240, 255, 0.36);
-    box-shadow: 0 28px 90px rgba(0,0,0,0.86), 0 0 42px rgba(76,240,255,0.14);
-    background: radial-gradient(ellipse at 50% 0%, #0e1a32 0%, #04070f 72%);
+    border-radius: 34px; border: 3px solid rgba(255, 200, 87, 0.34);
+    box-shadow: 0 28px 90px rgba(0,0,0,0.86);
     padding: 10px 9px; overflow: hidden;
   }
+
   .app {
     position: fixed; inset: 0;
     width: 100%; height: 100%; height: 100dvh; margin: 0 auto;
-    padding: max(6px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+    padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
     display: flex; flex-direction: column; align-items: center; gap: 6px;
-    max-width: 1080px;
-    overflow: hidden;
+    max-width: 1040px; overflow: hidden;
   }
 
-  .hud {
+  /* Minimal Top Bar — ZERO clutter! */
+  .topbar {
     width: 100%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 4px 6px;
+  }
+  .title-pill {
+    display: inline-flex; align-items: center; gap: 7px;
     background: var(--panel); border: 1px solid var(--border);
-    border-radius: 14px; padding: 8px 11px;
-    display: flex; flex-direction: column; gap: 6px;
-    box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+    border-radius: 999px; padding: 5px 12px;
+    font-size: 13px; font-weight: 800; color: #ffe7b0;
   }
-  .hud-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
-  .brand { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-  .brand-name { font-weight: 900; font-size: 13.5px; letter-spacing: 1.2px; color: var(--gold); }
-  .phase-badge {
-    font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
-    background: rgba(255, 196, 77, 0.16); color: #ffe08a;
-    border: 1px solid rgba(255, 196, 77, 0.4); white-space: nowrap;
-  }
-  .hud-btns { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
-
-  .status-bar {
-    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-    background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.06);
-    border-radius: 10px; padding: 6px 10px;
-  }
-  .light-dots { display: inline-flex; align-items: center; gap: 0; flex-shrink: 0; }
-  .ldot {
-    width: 17px; height: 17px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 9.5px; font-weight: 900;
-    border: 1.5px solid rgba(255,255,255,0.2);
-    background: rgba(255,255,255,0.04); color: var(--muted);
-    transition: all 0.35s ease;
-  }
-  .ldot.lit { background: rgba(76,227,153,0.25); border-color: var(--ok); color: #b8ffda; box-shadow: 0 0 9px rgba(76,227,153,0.45); }
-  .ldot.active { background: rgba(255,196,77,0.28); border-color: var(--gold); color: #fff; box-shadow: 0 0 11px rgba(255,196,77,0.55); }
-  .lwire { width: 10px; height: 2px; background: rgba(255,255,255,0.14); transition: background 0.35s ease; }
-  .lwire.lit { background: var(--ok); box-shadow: 0 0 6px rgba(76,227,153,0.55); }
-
-  .target-wrap { flex: 1; min-width: 120px; display: flex; flex-direction: column; gap: 3px; }
-  .target-label {
-    display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; color: var(--muted);
+  .title-pill .dot-sep { opacity: 0.4; }
+  .progress-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 999px; padding: 5px 11px;
+    font-size: 12.5px; font-weight: 900; color: var(--gold);
     font-variant-numeric: tabular-nums;
   }
-  .target-label b { color: #fff; }
-  .target-track { width: 100%; height: 7px; border-radius: 999px; background: rgba(255,255,255,0.09); overflow: hidden; }
-  .target-fill {
-    height: 100%; width: 0%;
-    background: linear-gradient(90deg, var(--gold), var(--accent));
-    transition: width 0.3s ease;
-  }
-  .target-fill.done { background: linear-gradient(90deg, #4ce399, #a8ffd1); box-shadow: 0 0 12px rgba(76,227,153,0.6); }
+  .mini-track { width: 52px; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; }
+  .mini-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), var(--ok)); transition: width 0.35s ease; }
 
-  .light-pct {
-    font-size: 12px; font-weight: 900; color: var(--gold);
-    background: rgba(255,196,77,0.12); border: 1px solid rgba(255,196,77,0.32);
-    padding: 2px 8px; border-radius: 999px; white-space: nowrap; font-variant-numeric: tabular-nums;
+  .menu-btn {
+    appearance: none; border: 1px solid var(--border);
+    background: var(--panel); color: var(--text);
+    width: 38px; height: 38px; border-radius: 50%;
+    font-size: 19px; font-weight: 900; line-height: 1;
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer;
   }
+  .menu-btn:active { transform: scale(0.92); }
 
+  /* Full Canvas Arena */
   .board-wrap {
     position: relative; flex: 1 1 0%; width: 100%; min-height: 0;
-    display: flex; align-items: center; justify-content: center; overflow: hidden;
-    touch-action: none;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; touch-action: none;
   }
   canvas#game {
-    display: block; border-radius: 16px;
-    border: 1px solid var(--border);
-    box-shadow: 0 18px 50px rgba(0,0,0,0.68);
+    display: block; border-radius: 18px;
+    border: 1px solid rgba(255, 214, 128, 0.18);
+    box-shadow: 0 18px 46px rgba(0,0,0,0.6);
     touch-action: none; cursor: grab;
     max-width: 100%; max-height: 100%;
-    user-select: none; -webkit-user-select: none;
   }
   canvas#game.dragging { cursor: grabbing; }
   canvas#game.over-piece { cursor: pointer; }
 
   .toast {
-    position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+    position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
     z-index: 8; pointer-events: none;
-    background: rgba(12, 22, 42, 0.92);
-    border: 1px solid rgba(255, 196, 77, 0.5);
-    color: #ffe7a3; padding: 6px 14px; border-radius: 999px;
-    font-size: 12.5px; font-weight: 800; letter-spacing: 0.2px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.55);
-    opacity: 0; transition: opacity 0.25s ease, transform 0.25s ease;
+    background: rgba(16, 26, 46, 0.95);
+    border: 1px solid rgba(255, 200, 87, 0.5);
+    color: #ffeab3; padding: 6px 14px; border-radius: 999px;
+    font-size: 12.5px; font-weight: 800;
+    opacity: 0; transition: opacity 0.22s ease;
     white-space: nowrap;
   }
-  .toast.show { opacity: 1; transform: translateX(-50%) translateY(2px); }
+  .toast.show { opacity: 1; }
 
-  .cam-controls {
-    position: absolute; right: 12px; bottom: 12px; z-index: 6;
-    display: flex; align-items: center; gap: 4px;
-    background: rgba(9, 16, 30, 0.94);
-    border: 1px solid rgba(76, 240, 255, 0.3);
-    border-radius: 10px; padding: 4px;
-  }
-  .cam-btn {
-    appearance: none; border: 1px solid rgba(255,255,255,0.12);
-    background: rgba(255,255,255,0.06); color: #d8f4ff;
-    width: 28px; height: 28px; border-radius: 7px;
-    font-size: 14px; font-weight: 900; line-height: 1;
-    display: inline-flex; align-items: center; justify-content: center;
-    cursor: pointer; transition: background 0.14s ease, transform 0.1s ease;
-  }
-  .cam-btn:hover { background: rgba(76,240,255,0.2); border-color: var(--accent); }
-  .cam-btn:active { transform: scale(0.92); }
-  .cam-pct {
-    font-size: 10.5px; font-weight: 800; color: #9cfaff;
-    min-width: 38px; text-align: center; cursor: pointer; font-variant-numeric: tabular-nums;
-  }
-
-  .deck {
+  /* Clean Bottom Action Bar — ONLY Undo, Big LAUNCH, Hint! */
+  .dock {
     width: 100%; flex-shrink: 0;
-    background: var(--panel); border: 1px solid var(--border);
-    border-radius: 14px; padding: 8px 11px;
-    display: flex; flex-direction: column; gap: 7px;
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
+    padding: 4px 4px 2px;
   }
-  .deck-hint { font-size: 12px; color: #c7d9ef; text-align: center; line-height: 1.32; min-height: 16px; }
-  .deck-actions { display: flex; align-items: center; gap: 6px; justify-content: center; flex-wrap: nowrap; }
-
-  .btn {
-    appearance: none; border: 1px solid rgba(255,255,255,0.16);
-    background: rgba(255,255,255,0.06); color: var(--text);
-    border-radius: 10px; padding: 8px 10px; font-size: 12.5px; font-weight: 800;
-    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-    transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
-    white-space: nowrap;
+  .dock-hint {
+    font-size: 12px; font-weight: 700; color: #dbe6f7;
+    text-align: center; min-height: 16px; opacity: 0.9;
   }
-  .btn:hover { background: rgba(255,255,255,0.14); }
-  .btn:active { transform: scale(0.95); }
-  .btn:disabled { opacity: 0.34; pointer-events: none; }
-  .btn.icon-only { padding: 5px 8px; font-size: 12.5px; }
-  .btn.active-pill { border-color: var(--accent); background: rgba(76,240,255,0.18); color: #9cfaff; }
-  .btn.pick-start { border-color: rgba(255,140,88,0.5); background: rgba(255,120,68,0.16); color: #ffd1a6; }
-  .btn.pick-start.picking {
-    border-color: var(--gold); background: rgba(255,196,77,0.28); color: #fff;
-    box-shadow: 0 0 12px rgba(255,196,77,0.45);
+  .dock-row {
+    width: 100%; max-width: 380px;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
   }
+  .btn-circle {
+    appearance: none; border: 1px solid rgba(255,255,255,0.2);
+    background: var(--panel); color: var(--text);
+    width: 48px; height: 48px; border-radius: 50%;
+    font-size: 19px; font-weight: 800;
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; flex-shrink: 0;
+  }
+  .btn-circle:active { transform: scale(0.92); }
+  .btn-circle:disabled { opacity: 0.28; pointer-events: none; }
 
   .btn-launch {
-    flex: 1; max-width: 240px;
-    padding: 12px 16px; font-size: 15px; letter-spacing: 0.7px;
-    background: linear-gradient(180deg, #ff9947 0%, #d45222 100%);
-    color: #fff; border: 2px solid #ffd596;
-    box-shadow: 0 8px 24px rgba(255,125,52,0.34), inset 0 1px 0 rgba(255,255,255,0.45);
-    border-radius: 12px; text-shadow: 0 1px 4px rgba(0,0,0,0.45);
+    flex: 1; height: 52px; border-radius: 16px;
+    appearance: none;
+    background: linear-gradient(180deg, #ffbd59 0%, #e67c24 100%);
+    color: #241203; border: 2px solid #ffe4a3;
+    font-size: 17px; font-weight: 900; letter-spacing: 0.6px;
+    box-shadow: 0 8px 22px rgba(255, 160, 60, 0.34);
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: transform 0.12s ease;
   }
-  .btn-launch.beam-ok {
-    background: linear-gradient(180deg, #5ef5aa 0%, #19a86b 100%);
-    border-color: #c8ffe4; color: #052014; text-shadow: none;
-    box-shadow: 0 8px 28px rgba(76,227,153,0.44);
+  .btn-launch:active { transform: scale(0.96); }
+  .btn-launch:disabled { opacity: 0.4; pointer-events: none; }
+  .btn-launch.pulse {
+    background: linear-gradient(180deg, #74f5b4 0%, #26b874 100%);
+    border-color: #d6ffea; color: #052215;
+    animation: gentlePulse 1.3s infinite ease-in-out;
   }
-
-  body.mobile-preview .brand-name { font-size: 12px; }
-  body.mobile-preview .phase-badge { font-size: 10px; padding: 2px 6px; }
-  body.mobile-preview .btn.icon-only { padding: 4px 6px; font-size: 11.5px; }
-  body.mobile-preview .btn-launch { font-size: 13.5px; padding: 11px 10px; }
-  @media (max-width: 540px) {
-    .hud { padding: 6px 8px; gap: 5px; border-radius: 12px; }
-    .brand-name { font-size: 12px; letter-spacing: 0.7px; }
-    .phase-badge { font-size: 10px; padding: 2px 6px; }
-    .status-bar { padding: 4px 7px; gap: 6px; }
-    .btn.icon-only { padding: 4px 6px; font-size: 11.5px; }
-    .deck { padding: 6px 8px; gap: 5px; border-radius: 12px; }
-    .deck-hint { font-size: 11px; }
-    .btn { padding: 7px 9px; font-size: 12px; }
-    .btn-launch { font-size: 14px; padding: 10px 12px; }
-    .cam-controls { right: 8px; bottom: 8px; padding: 3px; }
-    .cam-btn { width: 26px; height: 26px; font-size: 13px; }
+  @keyframes gentlePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
   }
 
+  /* Drawer Menu (holds all secondary tools cleanly out of the way!) */
   .overlay {
     position: fixed; inset: 0; z-index: 50;
-    background: rgba(3, 6, 13, 0.88);
+    background: rgba(5, 8, 15, 0.82);
     display: none; align-items: center; justify-content: center; padding: 14px;
   }
-  .overlay.open { display: flex; animation: fadeIn 0.2s ease; }
-  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
-  .modal {
-    width: 100%; max-width: 500px;
-    background: linear-gradient(180deg, #131f36 0%, #0b1322 100%);
-    border: 1px solid rgba(255,196,77,0.35);
-    border-radius: 20px; padding: 22px 18px;
-    box-shadow: 0 28px 80px rgba(0,0,0,0.85);
-    text-align: center; display: flex; flex-direction: column; gap: 13px;
+  .overlay.open { display: flex; }
+  .sheet {
+    width: 100%; max-width: 360px;
+    background: linear-gradient(180deg, #16233c 0%, #0d1626 100%);
+    border: 1px solid rgba(255, 200, 87, 0.34);
+    border-radius: 22px; padding: 18px 16px;
+    display: flex; flex-direction: column; gap: 11px;
+    box-shadow: 0 24px 70px rgba(0,0,0,0.75);
+    text-align: center;
   }
-  .modal h2 { margin: 0; font-size: 22px; font-weight: 900; }
-  .modal p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.48; }
-  .rule-strip {
-    display: flex; justify-content: center; gap: 7px; flex-wrap: wrap;
-    background: rgba(255,196,77,0.08); border: 1px solid rgba(255,196,77,0.22);
-    border-radius: 12px; padding: 10px 12px;
-    font-size: 12px; font-weight: 800; color: #ffefc2;
+  .sheet h2 { margin: 0; font-size: 19px; font-weight: 900; color: #ffe39e; }
+  .sheet p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+  .sheet-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 7px;
   }
-  .stats-box {
-    display: flex; justify-content: space-around; gap: 8px;
-    background: rgba(0,0,0,0.3); border-radius: 12px; padding: 11px;
+  .sbtn {
+    appearance: none; border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.06); color: var(--text);
+    border-radius: 11px; padding: 10px 8px; font-size: 12.5px; font-weight: 800;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
   }
-  .st-col span { display: block; font-size: 10px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
-  .st-col b { font-size: 21px; color: var(--gold); font-variant-numeric: tabular-nums; }
+  .sbtn:active { transform: scale(0.95); }
+  .sbtn.active { border-color: var(--gold); background: rgba(255,200,87,0.18); color: #ffe5a3; }
+  .zoom-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .zoom-row .sbtn { flex: 1; padding: 8px 6px; }
 </style>
 </head>
 <body>
 <div class="app">
-  <header class="hud">
-    <div class="hud-row">
-      <div class="brand">
-        <span class="brand-name">BRICKSTAMP</span>
-        <span class="phase-badge" id="phaseBadge">СВЕТ 1/5 · Искра</span>
-      </div>
-      <div class="hud-btns">
-        <button class="btn icon-only" id="btnLang" title="Language">RU</button>
-        <button class="btn icon-only" id="btnBeam" title="Показать луч (полная траектория)">👁</button>
-        <button class="btn icon-only" id="btnOverview" title="Показать весь реактор">⊞</button>
-        <button class="btn icon-only" id="btnView" title="ПК / 9:16">📱</button>
-        <button class="btn icon-only" id="btnSound" title="Звук">🔊</button>
-        <button class="btn icon-only" id="btnMenu" title="Меню">☰</button>
-      </div>
+  <header class="topbar">
+    <div class="title-pill">
+      <span>✦</span>
+      <span id="stageLabel">1/6</span>
+      <span class="dot-sep">·</span>
+      <span id="stageTitle">Первый огонёк</span>
     </div>
-    <div class="status-bar">
-      <div class="light-dots" id="lightDots"></div>
-      <div class="target-wrap">
-        <div class="target-label">
-          <span id="lblLight">ОСВЕЩЕНИЕ РЕАКТОРА</span>
-          <b id="hudSockets">0 / 2</b>
-        </div>
-        <div class="target-track"><div class="target-fill" id="targetFill"></div></div>
+    <div style="display:flex; align-items:center; gap:7px;">
+      <div class="progress-pill">
+        <span>☀</span>
+        <div class="mini-track"><div class="mini-fill" id="miniFill"></div></div>
+        <span id="lightPct">12%</span>
       </div>
-      <span class="light-pct" id="lightPct">20% ☀</span>
+      <button class="menu-btn" id="btnMenu" title="Меню">⋯</button>
     </div>
   </header>
 
   <div class="board-wrap">
     <canvas id="game"></canvas>
     <div class="toast" id="toast"></div>
-    <div class="cam-controls">
-      <button class="cam-btn" id="btnZoomOut" title="Уменьшить">−</button>
-      <span class="cam-pct" id="camPct" title="Сбросить центр">100%</span>
-      <button class="cam-btn" id="btnZoomIn" title="Увеличить">+</button>
-      <button class="cam-btn" id="btnCamCenter" title="По центру">⊙</button>
-    </div>
   </div>
 
-  <footer class="deck">
-    <div class="deck-hint" id="deckHint"></div>
-    <div class="deck-actions">
-      <button class="btn" id="btnUndo" title="Отменить поворот">↶</button>
-      <button class="btn pick-start" id="btnPickStart" title="Выбрать стартовую фишку">🎯</button>
-      <button class="btn btn-launch" id="btnLaunch">⚡ ПУСК!</button>
-      <button class="btn" id="btnHint" title="Подсказка (1 шаг)">💡</button>
-      <button class="btn" id="btnReset" title="Сбросить текущий этап">⟳</button>
+  <footer class="dock">
+    <div class="dock-hint" id="dockHint"></div>
+    <div class="dock-row">
+      <button class="btn-circle" id="btnUndo" title="Отменить">↶</button>
+      <button class="btn-launch" id="btnLaunch">☀ ПУСК!</button>
+      <button class="btn-circle" id="btnHint" title="Подсказка">💡</button>
     </div>
   </footer>
 </div>
 
-<!-- Start Menu -->
-<div class="overlay open" id="startOverlay">
-  <div class="modal">
-    <div style="display:flex; justify-content:flex-end; margin-bottom:-8px;">
-      <button class="btn icon-only" id="btnMenuLang">EN</button>
+<!-- Clean Settings Drawer (all extra tools live here!) -->
+<div class="overlay" id="menuOverlay">
+  <div class="sheet">
+    <h2 id="menuTitle">СВЕТЛЯЧКИ</h2>
+    <p id="menuDesc"></p>
+    <div class="sheet-grid">
+      <button class="sbtn" id="btnLang">RU / EN</button>
+      <button class="sbtn" id="btnBeam">👁 Луч</button>
+      <button class="sbtn" id="btnOverview">⊞ Весь двор</button>
+      <button class="sbtn" id="btnSound">🔊 Звук</button>
+      <button class="sbtn" id="btnReset">⟳ Сброс этапа</button>
+      <button class="sbtn" id="btnRestart">↻ Сначала</button>
+      <button class="sbtn" id="btnView" style="grid-column: span 2;">📱 Режим 9:16</button>
     </div>
-    <div style="font-size:38px; line-height:1;">☀</div>
-    <h2 style="color:var(--gold);" id="menuTitle">СВЕТОВОЙ РЕАКТОР</h2>
-    <p id="menuSubtitle"></p>
-    <div class="rule-strip" id="menuRules"></div>
-    <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
-      <button class="btn btn-launch beam-ok" id="btnStartPlay" style="max-width:250px;"></button>
+    <div class="zoom-row">
+      <button class="sbtn" id="btnZoomOut">−</button>
+      <button class="sbtn" id="btnCamCenter">⊙ <span id="camPct">100%</span></button>
+      <button class="sbtn" id="btnZoomIn">+</button>
     </div>
-    <p style="font-size:11.5px;" id="menuControls"></p>
+    <button class="btn-launch" id="btnCloseMenu" style="height:44px; font-size:15px;">OK</button>
   </div>
 </div>
 
-<!-- Full Reactor Lit Victory -->
+<!-- Final Celebration (only after ALL 6 stages = 100% light!) -->
 <div class="overlay" id="winOverlay">
-  <div class="modal">
-    <div style="font-size:42px; line-height:1;">☀</div>
-    <h2 style="color:var(--ok);" id="wTitle"></h2>
+  <div class="sheet">
+    <div style="font-size:44px; line-height:1;">☀</div>
+    <h2 id="wTitle">ВЕСЬ ДВОР СВЕТИТСЯ!</h2>
     <p id="wDesc"></p>
-    <div class="stats-box">
-      <div class="st-col"><span id="lblWLaunches">Пусков</span><b id="wLaunches">5</b></div>
-      <div class="st-col"><span id="lblWLight">Свет</span><b id="wLight">100%</b></div>
-      <div class="st-col"><span id="lblWHints">Подсказок</span><b id="wHints">0</b></div>
-    </div>
     <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
-      <button class="btn btn-launch beam-ok" id="btnPlayAgain" style="max-width:220px;"></button>
-      <button class="btn" id="btnReplayLast"></button>
+      <button class="btn-launch pulse" id="btnPlayAgain" style="height:46px; font-size:15px; animation:none;">⟳ Сначала</button>
+      <button class="sbtn" id="btnReplayLast">↺ Финал</button>
     </div>
   </div>
 </div>
@@ -342,8 +263,8 @@
 (() => {
   'use strict';
 
-  const SAVE_KEY = 'brickstamp_light_v1';
-  const PATH_COLORS = ['#4cf0ff', '#ffc44d', '#b77cff', '#ff7eb6', '#6dffb5', '#ff9b52', '#7da8ff'];
+  const SAVE_KEY = 'brickstamp_fireflies_v1';
+  const PATH_COLORS = ['#56e8ff', '#ffc857', '#c592ff', '#ff8ab8', '#6dffb5', '#ff9b52', '#82b0ff'];
   const ORTHO = [
     { dx: 0, dy: -1, angle: -Math.PI / 2 },
     { dx: 1, dy: 0,  angle: 0 },
@@ -351,9 +272,8 @@
     { dx: -1, dy: 0, angle: Math.PI },
   ];
 
-  // ONE single continuous 10×7 reactor map, lit in 5 seamless stages!
-  // ZERO teleports: endPos(stage k) === startPos(stage k+1) mathematically guaranteed!
-  const MAP = {"w":10,"h":7,"grid":["##########","#.......l#","#........#","#.....s..#","#........#","##.......#","##########"],"stages":[{"num":1,"nameRu":"Искра","nameEn":"Spark","rects":[[1,1,4,3]],"litRects":[[1,1,4,3]],"addPieces":[{"x":1,"y":2,"step":"slide","initDir":2},{"x":3,"y":2,"step":1,"initDir":1}],"startPieces":[{"id":0,"x":1,"y":2,"step":"slide","dir":2,"bornStage":0},{"id":1,"x":3,"y":2,"step":1,"dir":1,"bornStage":0}],"sockets":[[4,2],[3,3]],"solDirs":[1,2],"solStart":0,"winningStarters":[0],"hintRu":"Стартовая фишка — слайдер (∞): вправо. Вторую (1) — вниз.","hintEn":"Starter slider (∞): right. Second (1): down."},{"num":2,"nameRu":"Мост из искры","nameEn":"Spark Bridge","rects":[[5,1,6,3],[1,4,4,4]],"litRects":[[1,1,4,3],[5,1,6,3],[1,4,4,4]],"addPieces":[{"x":4,"y":3,"step":1,"initDir":2}],"startPieces":[{"id":0,"x":4,"y":2,"step":"slide","dir":1,"bornStage":0},{"id":1,"x":3,"y":3,"step":1,"dir":2,"bornStage":0},{"id":2,"x":4,"y":3,"step":1,"dir":2,"bornStage":1}],"sockets":[[6,2],[4,3],[4,2]],"solDirs":[1,1,0],"solStart":1,"winningStarters":[1],"hintRu":"Выбери СТАРТ на нижней левой (1) и веди цепочку: вправо → вверх → слайдер (∞) вправо!","hintEn":"Set START on the lower-left (1) and chain: right → up → slider (∞) right!"},{"num":3,"nameRu":"К узлу реле","nameEn":"Into the Relay","rects":[[7,1,7,4],[5,4,6,4]],"litRects":[[1,1,4,3],[5,1,6,3],[1,4,4,4],[7,1,7,4],[5,4,6,4]],"addPieces":[{"x":5,"y":2,"step":1,"initDir":2},{"x":6,"y":3,"step":1,"initDir":1}],"startPieces":[{"id":0,"x":6,"y":2,"step":"slide","dir":1,"bornStage":0},{"id":1,"x":4,"y":3,"step":1,"dir":1,"bornStage":0},{"id":2,"x":4,"y":2,"step":1,"dir":0,"bornStage":1},{"id":3,"x":5,"y":2,"step":1,"dir":2,"bornStage":2},{"id":4,"x":6,"y":3,"step":1,"dir":1,"bornStage":2}],"sockets":[[6,3],[4,2],[5,2],[6,2],[6,4]],"solDirs":[2,0,1,1,2],"solStart":1,"winningStarters":[1],"hintRu":"Стартуй с (4,3): вверх → вправо → вправо → слайдер (∞) вниз садится на реле (✦)!","hintEn":"Start at (4,3): up → right → right → slider (∞) drops right onto the relay (✦)!"},{"num":4,"nameRu":"Пуск реле","nameEn":"Relay Ignition","rects":[[8,1,8,5],[1,5,7,5]],"litRects":[[1,1,4,3],[5,1,6,3],[1,4,4,4],[7,1,7,4],[5,4,6,4],[8,1,8,5],[1,5,7,5]],"addPieces":[{"x":7,"y":3,"step":2,"initDir":1}],"startPieces":[{"id":0,"x":6,"y":3,"step":"slide","dir":2,"bornStage":0},{"id":1,"x":4,"y":2,"step":1,"dir":0,"bornStage":0},{"id":2,"x":5,"y":2,"step":1,"dir":1,"bornStage":1},{"id":3,"x":6,"y":2,"step":1,"dir":1,"bornStage":2},{"id":4,"x":6,"y":4,"step":1,"dir":2,"bornStage":2},{"id":5,"x":7,"y":3,"step":2,"dir":1,"bornStage":3}],"sockets":[[8,3],[5,2],[6,2],[6,3],[6,4],[7,1]],"solDirs":[1,1,1,2,0,0],"solStart":1,"winningStarters":[1],"hintRu":"Стартуй с (4,2) вправо! (1) садится на реле (✦), слайдер (∞) будит (2) вверх, а реле — нижнюю вправо!","hintEn":"Start at (4,2) right! (1) lands on the relay (✦), slider (∞) sends (2) up, relay pushes bottom right!"},{"num":5,"nameRu":"Полный свет","nameEn":"Full Light","rects":[[1,1,8,5]],"litRects":[[1,1,4,3],[5,1,6,3],[1,4,4,4],[7,1,7,4],[5,4,6,4],[8,1,8,5],[1,5,7,5],[1,1,8,5]],"addPieces":[{"x":6,"y":1,"step":"slide","initDir":0}],"startPieces":[{"id":0,"x":8,"y":3,"step":"slide","dir":1,"bornStage":0},{"id":1,"x":5,"y":2,"step":1,"dir":1,"bornStage":0},{"id":2,"x":6,"y":2,"step":1,"dir":1,"bornStage":1},{"id":3,"x":6,"y":3,"step":1,"dir":2,"bornStage":2},{"id":4,"x":6,"y":4,"step":1,"dir":0,"bornStage":2},{"id":5,"x":7,"y":1,"step":2,"dir":0,"bornStage":3},{"id":6,"x":6,"y":1,"step":"slide","dir":0,"bornStage":4}],"sockets":[[6,1],[4,2],[5,2],[7,3],[6,5],[5,1],[6,4]],"solDirs":[0,3,3,1,2,3,2],"solStart":0,"winningStarters":[0],"hintRu":"ФИНАЛ! Слайдер (∞) из (8,3) вверх через (↺) запускает (2) как живой стопор на (5,1) — и каскад по всему полю!","hintEn":"FINALE! Slider (∞) from (8,3) turns at (↺), uses (2) as a live stopper at (5,1), and triggers the whole field!"}]};
+  // Continuous 6-stage map: 1 -> 2 -> 3 -> 5 -> 6 -> 7 fireflies, ZERO teleports!
+  const MAP = {"w":10,"h":7,"grid":["##########","#.......l#","#........#","#.....s..#","#........#","##.......#","##########"],"stages":[{"num":1,"nameRu":"Первый огонёк","nameEn":"First Firefly","rects":[[1,1,3,2]],"litRects":[[1,1,3,2]],"addPieces":[{"x":3,"y":2,"step":"slide","initDir":0}],"startPieces":[{"id":0,"x":3,"y":2,"step":"slide","dir":0,"bornStage":0}],"sockets":[[1,2]],"solDirs":[3],"solStart":0,"winningStarters":[0],"hintRu":"Поверни огонёк на фонарик и нажми ПУСК!","hintEn":"Aim the firefly at the lantern and tap LAUNCH!"},{"num":2,"nameRu":"Искра","nameEn":"Spark","rects":[[1,1,4,3]],"litRects":[[1,1,4,3]],"addPieces":[{"x":3,"y":2,"step":1,"initDir":1}],"startPieces":[{"id":0,"x":1,"y":2,"step":"slide","dir":2,"bornStage":0},{"id":1,"x":3,"y":2,"step":1,"dir":1,"bornStage":1}],"sockets":[[4,2],[3,3]],"solDirs":[1,2],"solStart":0,"winningStarters":[0],"hintRu":"Светлячок (∞) летит до края и будит соседа (1) — направь его вниз!","hintEn":"Firefly (∞) glides to the edge and wakes (1) — aim it down!"},{"num":3,"nameRu":"Мост из искры","nameEn":"Spark Bridge","rects":[[5,1,6,3],[1,4,4,4]],"litRects":[[1,1,4,3],[5,1,6,3],[1,4,4,4]],"addPieces":[{"x":4,"y":3,"step":1,"initDir":2}],"startPieces":[{"id":0,"x":4,"y":2,"step":"slide","dir":1,"bornStage":1},{"id":1,"x":3,"y":3,"step":1,"dir":2,"bornStage":1},{"id":2,"x":4,"y":3,"step":1,"dir":2,"bornStage":2}],"sockets":[[6,2],[4,3],[4,2]],"solDirs":[1,1,0],"solStart":1,"winningStarters":[1],"hintRu":"Выбери СТАРТ на нижней левой (1) и веди цепочку: вправо → вверх → слайдер (∞) вправо!","hintEn":"Set START on the lower-left (1) and chain: right → up → slider (∞) right!"},{"num":4,"nameRu":"К узлу реле","nameEn":"Into the Relay","rects":[[7,1,7,4],[5,4,6,4]],"litRects":[[1,1,4,3],[5,1,6,3],[1,4,4,4],[7,1,7,4],[5,4,6,4]],"addPieces":[{"x":5,"y":2,"step":1,"initDir":2},{"x":6,"y":3,"step":1,"initDir":1}],"startPieces":[{"id":0,"x":6,"y":2,"step":"slide","dir":1,"bornStage":1},{"id":1,"x":4,"y":3,"step":1,"dir":1,"bornStage":1},{"id":2,"x":4,"y":2,"step":1,"dir":0,"bornStage":2},{"id":3,"x":5,"y":2,"step":1,"dir":2,"bornStage":3},{"id":4,"x":6,"y":3,"step":1,"dir":1,"bornStage":3}],"sockets":[[6,3],[4,2],[5,2],[6,2],[6,4]],"solDirs":[2,0,1,1,2],"solStart":1,"winningStarters":[1],"hintRu":"Стартуй с (4,3): вверх → вправо → вправо → слайдер (∞) вниз садится на реле (✦)!","hintEn":"Start at (4,3): up → right → right → slider (∞) drops right onto the relay (✦)!"},{"num":5,"nameRu":"Пуск реле","nameEn":"Relay Ignition","rects":[[8,1,8,5],[1,5,7,5]],"litRects":[[1,1,4,3],[5,1,6,3],[1,4,4,4],[7,1,7,4],[5,4,6,4],[8,1,8,5],[1,5,7,5]],"addPieces":[{"x":7,"y":3,"step":2,"initDir":1}],"startPieces":[{"id":0,"x":6,"y":3,"step":"slide","dir":2,"bornStage":1},{"id":1,"x":4,"y":2,"step":1,"dir":0,"bornStage":1},{"id":2,"x":5,"y":2,"step":1,"dir":1,"bornStage":2},{"id":3,"x":6,"y":2,"step":1,"dir":1,"bornStage":3},{"id":4,"x":6,"y":4,"step":1,"dir":2,"bornStage":3},{"id":5,"x":7,"y":3,"step":2,"dir":1,"bornStage":4}],"sockets":[[8,3],[5,2],[6,2],[6,3],[6,4],[7,1]],"solDirs":[1,1,1,2,0,0],"solStart":1,"winningStarters":[1],"hintRu":"Стартуй с (4,2) вправо! (1) садится на реле (✦), слайдер (∞) будит (2) вверх, а реле — нижнюю вправо!","hintEn":"Start at (4,2) right! (1) lands on the relay (✦), slider (∞) sends (2) up, relay pushes bottom right!"},{"num":6,"nameRu":"Полный свет","nameEn":"Full Light","rects":[[1,1,8,5]],"litRects":[[1,1,4,3],[5,1,6,3],[1,4,4,4],[7,1,7,4],[5,4,6,4],[8,1,8,5],[1,5,7,5],[1,1,8,5]],"addPieces":[{"x":6,"y":1,"step":"slide","initDir":0}],"startPieces":[{"id":0,"x":8,"y":3,"step":"slide","dir":1,"bornStage":1},{"id":1,"x":5,"y":2,"step":1,"dir":1,"bornStage":1},{"id":2,"x":6,"y":2,"step":1,"dir":1,"bornStage":2},{"id":3,"x":6,"y":3,"step":1,"dir":2,"bornStage":3},{"id":4,"x":6,"y":4,"step":1,"dir":0,"bornStage":3},{"id":5,"x":7,"y":1,"step":2,"dir":0,"bornStage":4},{"id":6,"x":6,"y":1,"step":"slide","dir":0,"bornStage":5}],"sockets":[[6,1],[4,2],[5,2],[7,3],[6,5],[5,1],[6,4]],"solDirs":[0,3,3,1,2,3,2],"solStart":0,"winningStarters":[0],"hintRu":"ФИНАЛ! Слайдер (∞) из (8,3) вверх через (↺) запускает (2) как живой стопор на (5,1) — и каскад по всему полю!","hintEn":"FINALE! Slider (∞) from (8,3) turns at (↺), uses (2) as a live stopper at (5,1), and triggers the whole field!"}]};
   const GRID = MAP.grid;
   const GRID_W = MAP.w;
   const GRID_H = MAP.h;
@@ -361,73 +281,64 @@
 
   const I18N = {
     ru: {
-      docTitle: 'BRICKSTAMP — Световой Реактор',
-      phaseShort: 'СВЕТ',
-      lightBar: 'ОСВЕЩЕНИЕ РЕАКТОРА',
-      launch: '⚡ ПУСК!',
-      beamBtnTitle: 'Луч: показать/скрыть полную траекторию',
-      overviewTitle: 'Показать весь тёмный реактор',
-      pickStartTitle: 'Выбрать стартовую фишку',
-      undoTitle: 'Отменить последний поворот',
-      hintTitle: 'Подсказка: выставить старт и повернуть 1 фишку',
-      resetTitle: 'Сбросить текущий этап (свет сохранится)',
-      menuTitle: 'СВЕТОВОЙ РЕАКТОР',
-      menuSubtitle: 'Одна живая карта в темноте. Заполни все освещённые гнёзда за 1 запуск — и волна света сама откроет следующую часть! Фишки НЕ телепортируются: все старые остаются прямо там, куда доехали.',
-      menuRules: ['1. Поверни стрелки', '2. Выбери 🎯 старт', '3. Жми ПУСК — зажги темноту!'],
-      menuPlay: '☀ ВКЛЮЧИТЬ СВЕТ',
-      menuControls: 'ЛКМ/Тап — поворот · ПКМ — вправо · 🎯 или СКМ — выбрать старт · 👁 — подсказка луча · Колесо/фон — зум и сдвиг',
-      pickActive: 'Нажми на любую освещённую фишку, чтобы сделать её СТАРТОВОЙ (🎯)',
-      idleHint: (cur, tot) => `Честный режим: сам выбери 🎯 старт и поверни стрелки (или включи 👁 луч)`,
-      beamHint: (cur, tot) => `Луч включён: в гнёздах <b>${cur}/${tot}</b>. Добейся <b>${tot}/${tot}</b> и жми <b>ПУСК!</b>`,
+      docTitle: 'Светлячки — BRICKSTAMP',
+      menuTitle: 'СВЕТЛЯЧКИ',
+      menuDesc: 'Зажги все спящие фонарики за 1 запуск. Короткий тап — поворот, свайп — двигать карту, удержание 2с — сделать огонёк главным (кто полетит первым).',
+      launch: '☀ ПУСК!',
+      beamOff: '👁 Луч: выкл',
+      beamOn: '👁 Луч: вкл',
+      overviewOff: '⊞ Весь двор',
+      overviewOn: '⊞ Поближе',
+      soundOn: '🔊 Звук: вкл',
+      soundOff: '🔇 Звук: выкл',
+      resetStage: '⟳ Сброс этапа',
+      restart: '↻ Сначала',
+      viewMode: '📱 Превью 9:16',
+      close: 'Продолжить',
+      hintStep1Tap: 'Нажми на светлячок, чтобы направить его на фонарик',
+      hintStep1Launch: 'Отлично! Теперь жми ☀ ПУСК!',
+      hintHold: 'Тап — поворот · Удерж. 2с — кто полетит первым',
+      hintGeneric: 'Посади все огоньки в фонарики за 1 запуск',
       hintPrefix: 'Подсказка:',
-      noPower: '⚡ Нет энергии — сначала освети эту зону!',
-      waveLit: (n, name) => `☀ ЗАЖЖЕНА ЗОНА ${n}/5: ${name}!`,
-      missToast: (c, t) => `Недолёт: ${c}/${t} в гнёздах — возвращаю на позиции`,
-      winTitle: '100% РЕАКТОРА ОСВЕЩЕНО!',
-      winDesc: 'Одна непрерывная цепь прошла от первой искры (2 фишки) до полного каскада (7 фишек) без единого перескока!',
-      lblLaunches: 'Пусков',
-      lblLight: 'Свет',
-      lblHints: 'Подсказок',
-      playAgain: '⟳ Начать сначала',
-      replayLast: '↺ Повторить финал',
-      relayPop: '✦ РЕЛЕ',
-      starterSet: '🎯 СТАРТ',
+      waveLit: (n, name) => `☀ ${name}! Свет растёт дальше`,
+      missToast: (c, t) => `Зажглось ${c} из ${t} — попробуй чуть иначе`,
+      starterSet: '★ ПЕРВЫЙ',
+      winTitle: 'ВЕСЬ ДВОР СВЕТИТСЯ!',
+      winDesc: 'Одна живая цепочка выросла от 1 огонька до 7 и зажгла каждый фонарик!',
+      playAgain: '⟳ Играть снова',
+      replayLast: '↺ Финал',
+      relayPop: '✦ ИСКРА',
     },
     en: {
-      docTitle: 'BRICKSTAMP — Light Reactor',
-      phaseShort: 'LIGHT',
-      lightBar: 'REACTOR ILLUMINATION',
-      launch: '⚡ LAUNCH!',
-      beamBtnTitle: 'Beam: show/hide full trajectory preview',
-      overviewTitle: 'Show the entire dark reactor',
-      pickStartTitle: 'Choose starting piece',
-      undoTitle: 'Undo last rotation',
-      hintTitle: 'Hint: align starter and 1 piece',
-      resetTitle: 'Reset current phase (keeps lit zones)',
-      menuTitle: 'LIGHT REACTOR',
-      menuSubtitle: 'One living map hidden in darkness. Fill every lit socket in 1 launch — and a wave of light reveals the next wing! ZERO teleports: solved pieces stay exactly where they stopped.',
-      menuRules: ['1. Rotate arrows', '2. Pick 🎯 starter', '3. LAUNCH to spread the light!'],
-      menuPlay: '☀ IGNITE REACTOR',
-      menuControls: 'LMB/Tap — rotate · RMB — CW · 🎯 or MMB — set starter · 👁 — beam preview · Wheel/drag — zoom & pan',
-      pickActive: 'Click any lit piece to set it as the STARTER (🎯)',
-      idleHint: (cur, tot) => `Pure puzzle mode: pick your 🎯 starter & aim arrows (or toggle 👁 beam)`,
-      beamHint: (cur, tot) => `Beam on: <b>${cur}/${tot}</b> sockets aligned. Reach <b>${tot}/${tot}</b> and hit <b>LAUNCH!</b>`,
+      docTitle: 'Fireflies — BRICKSTAMP',
+      menuTitle: 'FIREFLIES',
+      menuDesc: 'Light every sleeping lantern in 1 launch. Tap to rotate, swipe to pan, hold 2s on a firefly to make it lead first.',
+      launch: '☀ LAUNCH!',
+      beamOff: '👁 Beam: off',
+      beamOn: '👁 Beam: on',
+      overviewOff: '⊞ Full yard',
+      overviewOn: '⊞ Zoom in',
+      soundOn: '🔊 Sound: on',
+      soundOff: '🔇 Sound: off',
+      resetStage: '⟳ Reset phase',
+      restart: '↻ Start over',
+      viewMode: '📱 9:16 preview',
+      close: 'Continue',
+      hintStep1Tap: 'Tap the firefly to aim it at the lantern',
+      hintStep1Launch: 'Nice! Now tap ☀ LAUNCH!',
+      hintHold: 'Tap — rotate · Hold 2s — choose who leads first',
+      hintGeneric: 'Light every lantern in 1 chain launch',
       hintPrefix: 'Hint:',
-      noPower: '⚡ No power — illuminate this area first!',
-      waveLit: (n, name) => `☀ LIT ZONE ${n}/5: ${name}!`,
-      missToast: (c, t) => `Missed: ${c}/${t} in sockets — restoring positions`,
-      winTitle: '100% REACTOR LIT!',
-      winDesc: 'One seamless chain grew from the first spark (2 pieces) to the full 7-piece cascade with zero teleports!',
-      lblLaunches: 'Launches',
-      lblLight: 'Light',
-      lblHints: 'Hints',
+      waveLit: (n, name) => `☀ ${name}! The light spreads further`,
+      missToast: (c, t) => `${c} of ${t} lit — tweak and try again`,
+      starterSet: '★ FIRST',
+      winTitle: 'ALL LANTERNS LIT!',
+      winDesc: 'One continuous chain grew from 1 firefly to 7 and lit the entire yard!',
       playAgain: '⟳ Play again',
       replayLast: '↺ Replay finale',
-      relayPop: '✦ RELAY',
-      starterSet: '🎯 START',
+      relayPop: '✦ SPARK',
     },
   };
-
   function tr() { return I18N[save.lang] || I18N.ru; }
   function stName(st) { return save.lang === 'en' ? st.nameEn : st.nameRu; }
   function stHint(st) { return save.lang === 'en' ? st.hintEn : st.hintRu; }
@@ -444,7 +355,7 @@
       if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
       return this.ctx;
     }
-    tone(f, dur, type = 'sine', gain = 0.1, slide = 1) {
+    tone(f, dur, type = 'sine', gain = 0.09, slide = 1) {
       const ctx = this.ensure(); if (!ctx) return;
       const t = ctx.currentTime;
       const o = ctx.createOscillator(), g = ctx.createGain();
@@ -454,18 +365,13 @@
       o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + dur + 0.02);
     }
     haptic(ms = 12) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
-    rotate() { this.tone(540, 0.05, 'sine', 0.075, 0.7); this.haptic(8); }
-    chain(i) {
-      const n = [392, 440, 523.25, 587.33, 659.25, 783.99, 880, 1046.5];
-      const f = n[Math.min(i, n.length - 1)];
-      this.tone(f, 0.18, 'triangle', 0.12, 1.04);
-    }
-    split() { this.tone(620, 0.2, 'triangle', 0.11, 1.45); this.haptic(14); }
-    node() { this.tone(523.25, 0.13, 'triangle', 0.11, 1.25); }
-    noPower() { this.tone(240, 0.06, 'sine', 0.025, 0.8); }
-    expand() { [392, 493.88, 587.33, 783.99].forEach((f, i) => setTimeout(() => this.tone(f, 0.42, 'sine', 0.11, 1.02), i * 70)); this.haptic(28); }
-    miss() { this.tone(220, 0.28, 'sawtooth', 0.08, 0.5); this.haptic(18); }
-    pick() { this.tone(660, 0.09, 'sine', 0.09, 1.4); }
+    rotate() { this.tone(520, 0.055, 'sine', 0.07, 1.15); this.haptic(8); }
+    chain(i) { const n = [392, 440, 523.25, 587.33, 659.25, 783.99, 880, 1046.5]; this.tone(n[Math.min(i, n.length - 1)], 0.2, 'triangle', 0.11, 1.03); }
+    split() { this.tone(620, 0.2, 'triangle', 0.1, 1.45); this.haptic(14); }
+    lantern() { this.tone(587.33, 0.18, 'sine', 0.11, 1.25); }
+    expand() { [392, 493.88, 587.33, 783.99].forEach((f, i) => setTimeout(() => this.tone(f, 0.45, 'sine', 0.1, 1.02), i * 75)); this.haptic(26); }
+    miss() { this.tone(240, 0.22, 'sine', 0.07, 0.65); this.haptic(16); }
+    pick() { this.tone(680, 0.1, 'sine', 0.09, 1.4); }
   }
   const sfx = new Synth();
 
@@ -474,33 +380,37 @@
   sfx.enabled = !save.muted;
   function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
 
-  // Continuous live state!
+  // Live continuous state
   let stageIdx = 0;
-  let litMask = [];        // target boolean mask of currently lit floor cells
-  let lightLevel = [];     // smoothly animated 0..1 glow per cell!
+  let litMask = [];
+  let lightLevel = [];
   let activeSockets = new Set();
-  let pieces = [];         // live pieces — NEVER destroyed or teleported between stages!
-  let stageSnap = null;    // snapshot at start of current stage (for Reset button)
-  let preSalvoSnap = null; // snapshot before launching (for Miss auto-restore & Replay)
+  let pieces = [];
+  let stageSnap = null;
+  let preSalvoSnap = null;
   let starterId = 0;
-  let pickStartMode = false;
-  let showBeam = false;    // DEFAULT FALSE: pure honest puzzle mode!
+  let showBeam = false;
   let overviewMode = false;
   let hintUsedOnStage = false;
-  let hintCountTotal = 0;
-  let launchCount = 0;
   let hoveredId = null;
   let undoStack = [];
   let isLaunching = false;
   let gameComplete = false;
   let expandingWait = 0;
 
+  // 2-second hold state
+  const HOLD_DURATION = 2.0;
+  let holdState = null; // { id, pieceId, elapsed, fired, source }
+
   // Camera
-  let cam = { cx: 3, cy: 2.5, zoom: 64, targetCx: 3, targetCy: 2.5, targetZoom: 64 };
-  let baseAutoZoom = 64, manualCam = false;
-  let viewW = 600, viewH = 400, dpr = 1;
-  const activePointers = new Map();
-  let dragState = null, pinchState = null;
+  let cam = { cx: 2.5, cy: 2, zoom: 68, targetCx: 2.5, targetCy: 2, targetZoom: 68 };
+  let baseAutoZoom = 68, manualCam = false;
+  let viewW = 600, viewH = 420, dpr = 1;
+
+  // Pure separate touch & mouse tracking (100% reliable on iOS Safari, Android Chrome, Telegram!)
+  let touchDrag = null;  // { id, startX, startY, lastX, lastY, moved, pieceId }
+  let touchPinch = null; // { dist, midX, midY }
+  let mouseDrag = null;  // { startX, startY, lastX, lastY, moved, pieceId }
 
   // FX
   let timeNow = 0, lastFrameTs = 0, shake = 0, toastTimer = 0;
@@ -512,107 +422,78 @@
   const canvas = document.getElementById('game');
   const ctx = canvas.getContext('2d');
   const boardWrap = document.querySelector('.board-wrap');
-  const phaseBadge = document.getElementById('phaseBadge');
-  const lightDots = document.getElementById('lightDots');
-  const lblLight = document.getElementById('lblLight');
-  const hudSockets = document.getElementById('hudSockets');
-  const targetFill = document.getElementById('targetFill');
+  const stageLabel = document.getElementById('stageLabel');
+  const stageTitle = document.getElementById('stageTitle');
+  const miniFill = document.getElementById('miniFill');
   const lightPct = document.getElementById('lightPct');
-  const deckHint = document.getElementById('deckHint');
+  const dockHint = document.getElementById('dockHint');
   const toastEl = document.getElementById('toast');
   const btnLaunch = document.getElementById('btnLaunch');
-  const btnBeam = document.getElementById('btnBeam');
-  const btnPickStart = document.getElementById('btnPickStart');
   const btnUndo = document.getElementById('btnUndo');
-  const btnOverview = document.getElementById('btnOverview');
-  const startOverlay = document.getElementById('startOverlay');
+  const menuOverlay = document.getElementById('menuOverlay');
   const winOverlay = document.getElementById('winOverlay');
 
-  function makeEmptyGrid(val) {
-    return Array.from({ length: GRID_H }, () => Array(GRID_W).fill(val));
-  }
-  function buildMaskFromRects(rects) {
-    const m = makeEmptyGrid(false);
-    rects.forEach(r => {
-      for (let y = r[1]; y <= r[3]; y++) {
-        for (let x = r[0]; x <= r[2]; x++) m[y][x] = true;
-      }
-    });
+  function makeGrid(val) { return Array.from({ length: GRID_H }, () => Array(GRID_W).fill(val)); }
+  function buildMask(rects) {
+    const m = makeGrid(false);
+    rects.forEach(r => { for (let y = r[1]; y <= r[3]; y++) for (let x = r[0]; x <= r[2]; x++) m[y][x] = true; });
     return m;
   }
-  function isLitCell(x, y) {
-    return x >= 0 && x < GRID_W && y >= 0 && y < GRID_H && litMask[y][x] && GRID[y][x] !== '#';
+  function isLitCell(x, y) { return x >= 0 && x < GRID_W && y >= 0 && y < GRID_H && litMask[y][x] && GRID[y][x] !== '#'; }
+  function pieceAt(x, y, excl = -1, list = pieces) { return list.find(p => p.id !== excl && p.x === x && p.y === y) || null; }
+  function showToast(msg) { toastEl.textContent = msg; toastEl.classList.add('show'); toastTimer = 2.4; }
+
+  function snap() {
+    return { starterId, pieces: pieces.map(p => ({ id: p.id, x: p.x, y: p.y, step: p.step, dir: p.dir, bornStage: p.bornStage })) };
   }
-  function pieceAt(x, y, excl = -1, list = pieces) {
-    return list.find(p => p.id !== excl && p.x === x && p.y === y) || null;
-  }
-  function showToast(msg) {
-    toastEl.textContent = msg;
-    toastEl.classList.add('show');
-    toastTimer = 2.6;
+  function restore(s) {
+    if (!s) return;
+    starterId = s.starterId;
+    pieces.forEach(p => {
+      const q = s.pieces.find(k => k.id === p.id);
+      if (q) { p.x = q.x; p.y = q.y; p.rx = q.x; p.ry = q.y; p.dir = q.dir; p.rAngle = ORTHO[q.dir].angle; p.z = 0; p.scale = 1; p.anim = null; }
+    });
+    hitNodes = new Set(); travelTrails = []; undoStack = [];
+    updateUI();
   }
 
-  function snapshotPieces() {
-    return {
-      starterId,
-      pieces: pieces.map(p => ({ id: p.id, x: p.x, y: p.y, step: p.step, dir: p.dir, bornStage: p.bornStage })),
-    };
-  }
-  function restorePieces(snap) {
-    if (!snap) return;
-    starterId = snap.starterId;
-    pieces.forEach(p => {
-      const s = snap.pieces.find(q => q.id === p.id);
-      if (s) {
-        p.x = s.x; p.y = s.y; p.rx = s.x; p.ry = s.y;
-        p.dir = s.dir; p.rAngle = ORTHO[s.dir].angle;
-        p.z = 0; p.scale = 1; p.anim = null;
-      }
-    });
-    hitNodes = new Set();
-    travelTrails = [];
-    undoStack = [];
-    updateHud();
+  function litFloorPct() {
+    if (gameComplete) return 100;
+    let total = 0, lit = 0;
+    for (let y = 0; y < GRID_H; y++) for (let x = 0; x < GRID_W; x++) {
+      if (GRID[y][x] !== '#') { total++; if (litMask[y][x]) lit++; }
+    }
+    return Math.min(95, Math.round(((lit / Math.max(1, total)) * 0.65 + (stageIdx / STAGES.length) * 0.35) * 100));
   }
 
   function updateZoomLabel() {
     const el = document.getElementById('camPct');
     if (el) el.textContent = `${Math.round((cam.targetZoom / Math.max(1, baseAutoZoom)) * 100)}%`;
   }
-
-  function computeCameraTarget(instant = false, keepManual = false) {
+  function computeCamera(instant = false, keepManual = false) {
     let minX = GRID_W, maxX = -1, minY = GRID_H, maxY = -1;
     if (overviewMode) {
       minX = 0; maxX = GRID_W - 1; minY = 0; maxY = GRID_H - 1;
     } else {
-      for (let y = 0; y < GRID_H; y++) {
-        for (let x = 0; x < GRID_W; x++) {
-          if (litMask[y] && litMask[y][x]) {
-            minX = Math.min(minX, x); maxX = Math.max(maxX, x);
-            minY = Math.min(minY, y); maxY = Math.max(maxY, y);
-          }
-        }
+      for (let y = 0; y < GRID_H; y++) for (let x = 0; x < GRID_W; x++) {
+        if (litMask[y]?.[x]) { minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y); }
       }
-      // Show a soft dark margin around the lit region so players feel the mystery ahead!
       minX = Math.max(0, minX - 1); maxX = Math.min(GRID_W - 1, maxX + 1);
       minY = Math.max(0, minY - 1); maxY = Math.min(GRID_H - 1, maxY + 1);
     }
-    const pad = 0.5;
-    const spanW = (maxX - minX + 1) + pad * 2;
-    const spanH = (maxY - minY + 1) + pad * 2;
-    const fitZoom = Math.max(24, Math.min(72, Math.min(viewW / spanW, viewH / spanH)));
-    baseAutoZoom = fitZoom;
+    const pad = 0.45;
+    const fit = Math.max(24, Math.min(78, Math.min(viewW / ((maxX - minX + 1) + pad * 2), viewH / ((maxY - minY + 1) + pad * 2))));
+    baseAutoZoom = fit;
     if (keepManual && manualCam) { updateZoomLabel(); return; }
     manualCam = false;
     cam.targetCx = (minX + maxX + 1) * 0.5;
     cam.targetCy = (minY + maxY + 1) * 0.5;
-    cam.targetZoom = fitZoom;
-    if (instant) { cam.cx = cam.targetCx; cam.cy = cam.targetCy; cam.zoom = fitZoom; }
+    cam.targetZoom = fit;
+    if (instant) { cam.cx = cam.targetCx; cam.cy = cam.targetCy; cam.zoom = fit; }
     updateZoomLabel();
   }
-
-  function applyZoomAt(newZoom, sx = viewW * 0.5, sy = viewH * 0.5) {
-    const clamped = Math.max(22, Math.min(125, newZoom));
+  function applyZoomAt(newZ, sx = viewW * 0.5, sy = viewH * 0.5) {
+    const clamped = Math.max(22, Math.min(125, newZ));
     const wx = (sx - viewW * 0.5) / cam.targetZoom + cam.targetCx;
     const wy = (sy - viewH * 0.5) / cam.targetZoom + cam.targetCy;
     cam.targetZoom = clamped;
@@ -622,161 +503,107 @@
     updateZoomLabel();
   }
 
-  function litFloorPercent() {
-    if (gameComplete) return 100;
-    let total = 0, lit = 0;
-    for (let y = 0; y < GRID_H; y++) {
-      for (let x = 0; x < GRID_W; x++) {
-        if (GRID[y][x] !== '#') {
-          total++;
-          if (litMask[y][x]) lit++;
-        }
-      }
-    }
-    const areaPct = lit / Math.max(1, total);
-    const stagePct = stageIdx / STAGES.length;
-    return Math.min(95, Math.round((areaPct * 0.72 + stagePct * 0.28) * 100));
-  }
-
   function startNewRun() {
-    stageIdx = 0;
-    launchCount = 0;
-    hintCountTotal = 0;
-    hintUsedOnStage = false;
-    gameComplete = false;
-    isLaunching = false;
-    expandingWait = 0;
-    salvoState = null;
-    pickStartMode = false;
-    btnPickStart.classList.remove('picking');
-    particles = []; floats = []; wavesFx = []; linksFx = []; travelTrails = [];
-    hitNodes = new Set();
+    stageIdx = 0; hintUsedOnStage = false; gameComplete = false;
+    isLaunching = false; expandingWait = 0; salvoState = null; holdState = null;
+    particles = []; floats = []; wavesFx = []; linksFx = []; travelTrails = []; hitNodes = new Set();
 
     const s0 = STAGES[0];
-    litMask = buildMaskFromRects(s0.litRects);
-    lightLevel = makeEmptyGrid(0);
-    // Ignite Stage 1 right away!
+    litMask = buildMask(s0.litRects);
+    lightLevel = makeGrid(0);
     for (let y = 0; y < GRID_H; y++) for (let x = 0; x < GRID_W; x++) if (litMask[y][x]) lightLevel[y][x] = 1;
-
     activeSockets = new Set(s0.sockets.map(([x, y]) => `${x},${y}`));
     pieces = s0.addPieces.map((ap, i) => ({
       id: i, x: ap.x, y: ap.y, rx: ap.x, ry: ap.y,
       step: ap.step, dir: ap.initDir, rAngle: ORTHO[ap.initDir].angle,
-      bornStage: 0, scale: 1, flash: 0, z: 0, anim: null, wakeGlow: 1,
+      bornStage: 0, scale: 1, flash: 0, z: 0, anim: null, wakeGlow: 0.9,
     }));
-    starterId = 0;
-    undoStack = [];
-    stageSnap = snapshotPieces();
-    preSalvoSnap = null;
-    computeCameraTarget(true, false);
-    updateHud();
+    starterId = 0; undoStack = [];
+    stageSnap = snap(); preSalvoSnap = null;
+    computeCamera(true, false);
+    updateUI();
   }
 
-  // Seamlessly ignite next zone — ZERO reloads, ZERO teleports!
   function expandToNextStage() {
     const nextIdx = stageIdx + 1;
     if (nextIdx >= STAGES.length) {
       gameComplete = true;
-      document.getElementById('wLaunches').textContent = String(launchCount);
-      document.getElementById('wLight').textContent = '100%';
-      document.getElementById('wHints').textContent = String(hintCountTotal);
+      updateUI();
       winOverlay.classList.add('open');
       return;
     }
-
     stageIdx = nextIdx;
     hintUsedOnStage = false;
     const st = STAGES[stageIdx];
-    litMask = buildMaskFromRects(st.litRects);
+    litMask = buildMask(st.litRects);
     activeSockets = new Set(st.sockets.map(([x, y]) => `${x},${y}`));
 
-    // Light-wave bursts expanding from EVERY piece that just solved the previous stage!
     pieces.forEach(p => {
-      wavesFx.push({ x: p.x, y: p.y, r: 0.2, maxR: 5.5, color: '#ffc44d', life: 1 });
-      spawnBurst(p.x, p.y, '#4ce399', 14);
+      wavesFx.push({ x: p.x, y: p.y, r: 0.2, maxR: 5.0, color: '#ffc857', life: 1 });
+      spawnBurst(p.x, p.y, '#5be8a6', 12);
     });
-
-    // Wake up ONLY the new dormant pieces inside the newly lit zone!
-    // Existing pieces STAY AT THE EXACT (x, y, dir) WHERE THEY JUST STOPPED!
     st.addPieces.forEach(ap => {
-      const np = {
-        id: pieces.length,
-        x: ap.x, y: ap.y, rx: ap.x, ry: ap.y,
+      pieces.push({
+        id: pieces.length, x: ap.x, y: ap.y, rx: ap.x, ry: ap.y,
         step: ap.step, dir: ap.initDir, rAngle: ORTHO[ap.initDir].angle,
-        bornStage: stageIdx, scale: 1.45, flash: 1, z: 0.35, anim: null, wakeGlow: 1.4,
-      };
-      pieces.push(np);
-      wavesFx.push({ x: ap.x, y: ap.y, r: 0.15, maxR: 2.2, color: '#4cf0ff', life: 1 });
-      spawnBurst(ap.x, ap.y, '#4cf0ff', 18);
+        bornStage: stageIdx, scale: 1.4, flash: 0.9, z: 0.35, anim: null, wakeGlow: 1.3,
+      });
+      wavesFx.push({ x: ap.x, y: ap.y, r: 0.15, maxR: 2.1, color: '#56e8ff', life: 1 });
+      spawnBurst(ap.x, ap.y, '#56e8ff', 14);
     });
 
-    hitNodes = new Set();
-    undoStack = [];
-    stageSnap = snapshotPieces();
+    hitNodes = new Set(); undoStack = [];
+    stageSnap = snap();
     sfx.expand();
     showToast(tr().waveLit(st.num, stName(st)));
-    computeCameraTarget(false, false);
-    updateHud();
+    computeCamera(false, false);
+    updateUI();
   }
 
-  // Exact physics simulation (mirrors design_light_5.py!)
   function simulateSalvo(startId) {
     const simPs = pieces.map(p => ({ id: p.id, x: p.x, y: p.y, dir: p.dir, step: p.step }));
-    function simPieceAt(x, y, excl = -1) {
-      return simPs.find(q => q.id !== excl && q.x === x && q.y === y) || null;
-    }
-
-    const visited = new Set();
-    const steps = [];
-    const links = [];
+    const simPieceAt = (x, y, excl = -1) => simPs.find(q => q.id !== excl && q.x === x && q.y === y) || null;
+    const visited = new Set(), steps = [], links = [];
 
     function execP(p) {
       if (!p || visited.has(p.id)) return;
       visited.add(p.id);
       const sx = p.x, sy = p.y;
-      let cx = p.x, cy = p.y, d = p.dir;
-      let rotHits = 0;
-      const waypoints = [{ x: sx, y: sy }];
-      const hitEvents = [];
-      const splitHits = [];
+      let cx = p.x, cy = p.y, d = p.dir, rotHits = 0;
+      const waypoints = [{ x: sx, y: sy }], hitEvents = [], splitHits = [];
       const myStep = { id: p.id, fromX: sx, fromY: sy, toX: sx, toY: sy, waypoints, hitEvents, dirAfter: d, endedInSocket: false };
-      steps.push(myStep); // PRE-ORDER!
+      steps.push(myStep);
 
       if (p.step === 'slide') {
         let guard = 0;
         while (guard++ < 48) {
-          const dv = ORTHO[d];
-          const nx = cx + dv.dx, ny = cy + dv.dy;
+          const dv = ORTHO[d], nx = cx + dv.dx, ny = cy + dv.dy;
           if (!isLitCell(nx, ny)) break;
           const blk = simPieceAt(nx, ny, p.id);
           if (blk) {
-            links.push({ x1: cx, y1: cy, x2: blk.x, y2: blk.y, col: '#4cf0ff' });
+            links.push({ x1: cx, y1: cy, x2: blk.x, y2: blk.y, col: '#56e8ff' });
             hitEvents.push({ type: 'trigger', x: cx + (blk.x - cx) * 0.45, y: cy + (blk.y - cy) * 0.45, targetId: blk.id, hitX: blk.x, hitY: blk.y });
             execP(blk);
             if (simPieceAt(nx, ny, p.id)) break;
           }
           cx = nx; cy = ny;
           const ch = GRID[cy][cx];
-          if (ch === 's') {
-            splitHits.push({ x: cx, y: cy });
-            hitEvents.push({ type: 'split', x: cx, y: cy });
-          } else if ((ch === 'r' || ch === 'l') && rotHits < 6) {
-            d = ch === 'r' ? (d + 1) % 4 : (d + 3) % 4;
-            rotHits++;
+          if (ch === 's') { splitHits.push({ x: cx, y: cy }); hitEvents.push({ type: 'split', x: cx, y: cy }); }
+          else if ((ch === 'r' || ch === 'l') && rotHits < 6) {
+            d = ch === 'r' ? (d + 1) % 4 : (d + 3) % 4; rotHits++;
             hitEvents.push({ type: 'rot', x: cx, y: cy, newDir: d });
             waypoints.push({ x: cx, y: cy });
           }
         }
         waypoints.push({ x: cx, y: cy });
       } else {
-        const dv = ORTHO[d];
-        let blocked = false;
+        const dv = ORTHO[d]; let blocked = false;
         for (let k = 1; k <= p.step; k++) {
           const nx = cx + dv.dx * k, ny = cy + dv.dy * k;
           if (!isLitCell(nx, ny)) { blocked = true; break; }
           const blk = simPieceAt(nx, ny, p.id);
           if (blk) {
-            links.push({ x1: cx, y1: cy, x2: blk.x, y2: blk.y, col: '#4cf0ff' });
+            links.push({ x1: cx, y1: cy, x2: blk.x, y2: blk.y, col: '#56e8ff' });
             hitEvents.push({ type: 'trigger', x: cx + (blk.x - cx) * 0.45, y: cy + (blk.y - cy) * 0.45, targetId: blk.id, hitX: blk.x, hitY: blk.y });
             execP(blk);
             if (simPieceAt(nx, ny, p.id)) { blocked = true; break; }
@@ -785,30 +612,19 @@
         if (!blocked) {
           cx += dv.dx * p.step; cy += dv.dy * p.step;
           const ch = GRID[cy][cx];
-          if (ch === 's') {
-            splitHits.push({ x: cx, y: cy });
-            hitEvents.push({ type: 'split', x: cx, y: cy });
-          } else if (ch === 'r' || ch === 'l') {
-            d = ch === 'r' ? (d + 1) % 4 : (d + 3) % 4;
-            hitEvents.push({ type: 'rot', x: cx, y: cy, newDir: d });
-          }
+          if (ch === 's') { splitHits.push({ x: cx, y: cy }); hitEvents.push({ type: 'split', x: cx, y: cy }); }
+          else if (ch === 'r' || ch === 'l') { d = ch === 'r' ? (d + 1) % 4 : (d + 3) % 4; hitEvents.push({ type: 'rot', x: cx, y: cy, newDir: d }); }
         }
         waypoints.push({ x: cx, y: cy });
       }
-
-      p.x = cx; p.y = cy;
-      myStep.toX = cx; myStep.toY = cy;
-      myStep.dirAfter = d;
+      p.x = cx; p.y = cy; myStep.toX = cx; myStep.toY = cy; myStep.dirAfter = d;
       myStep.endedInSocket = activeSockets.has(`${cx},${cy}`);
-
-      for (const sh of splitHits) {
-        for (const nd of ORTHO) {
-          const nb = simPieceAt(sh.x + nd.dx, sh.y + nd.dy, p.id);
-          if (nb && !visited.has(nb.id)) {
-            links.push({ x1: sh.x, y1: sh.y, x2: nb.x, y2: nb.y, col: '#b77cff' });
-            hitEvents.push({ type: 'trigger', x: sh.x, y: sh.y, targetId: nb.id, hitX: nb.x, hitY: nb.y });
-            execP(nb);
-          }
+      for (const sh of splitHits) for (const nd of ORTHO) {
+        const nb = simPieceAt(sh.x + nd.dx, sh.y + nd.dy, p.id);
+        if (nb && !visited.has(nb.id)) {
+          links.push({ x1: sh.x, y1: sh.y, x2: nb.x, y2: nb.y, col: '#c592ff' });
+          hitEvents.push({ type: 'trigger', x: sh.x, y: sh.y, targetId: nb.id, hitX: nb.x, hitY: nb.y });
+          execP(nb);
         }
       }
     }
@@ -816,196 +632,145 @@
     execP(simPs[startId] || simPs[0]);
     const landed = new Set();
     simPs.forEach(q => { if (activeSockets.has(`${q.x},${q.y}`)) landed.add(`${q.x},${q.y}`); });
-    const allFilled = landed.size === activeSockets.size && activeSockets.size === pieces.length && steps.length === pieces.length;
-    return { steps, links, chain: steps.length, nodesCount: landed.size, totalNodes: activeSockets.size, allFilled };
+    return { steps, links, chain: steps.length, nodesCount: landed.size, totalNodes: activeSockets.size,
+      allFilled: landed.size === activeSockets.size && activeSockets.size === pieces.length && steps.length === pieces.length };
   }
 
-  function renderDots() {
-    lightDots.innerHTML = '';
-    STAGES.forEach((st, i) => {
-      if (i > 0) {
-        const w = document.createElement('div');
-        w.className = 'lwire' + (i <= stageIdx ? ' lit' : '');
-        lightDots.appendChild(w);
-      }
-      const d = document.createElement('div');
-      d.className = 'ldot' + (i < stageIdx || gameComplete ? ' lit' : (i === stageIdx ? ' active' : ''));
-      d.textContent = String(st.num);
-      lightDots.appendChild(d);
-    });
-  }
-
-  function applyLangUI() {
+  function updateUI() {
     const t = tr();
+    const st = STAGES[stageIdx];
     document.documentElement.lang = save.lang;
     document.title = t.docTitle;
-    document.getElementById('btnLang').textContent = save.lang.toUpperCase();
-    document.getElementById('btnMenuLang').textContent = save.lang === 'ru' ? 'EN 🇬🇧' : 'RU 🇷🇺';
-    lblLight.textContent = t.lightBar;
+    stageLabel.textContent = `${st.num}/${STAGES.length}`;
+    stageTitle.textContent = stName(st);
+    const pct = litFloorPct();
+    lightPct.textContent = `${pct}%`;
+    miniFill.style.width = pct + '%';
     btnLaunch.textContent = t.launch;
-    btnBeam.title = t.beamBtnTitle;
-    btnOverview.title = t.overviewTitle;
-    btnPickStart.title = t.pickStartTitle;
-    btnUndo.title = t.undoTitle;
-    document.getElementById('btnHint').title = t.hintTitle;
-    document.getElementById('btnReset').title = t.resetTitle;
+    btnUndo.disabled = undoStack.length === 0 || isLaunching;
 
+    // Gentle onboarding pulse on Stage 1 once the firefly faces the lantern!
+    const sim = simulateSalvo(starterId);
+    const step1Ready = stageIdx === 0 && sim.allFilled;
+    btnLaunch.classList.toggle('pulse', step1Ready || (showBeam && sim.allFilled));
+
+    if (stageIdx === 0) {
+      dockHint.textContent = step1Ready ? t.hintStep1Launch : t.hintStep1Tap;
+    } else if (hintUsedOnStage) {
+      dockHint.textContent = `${t.hintPrefix} ${stHint(st)}`;
+    } else if (stageIdx >= 2) {
+      dockHint.textContent = t.hintHold;
+    } else {
+      dockHint.textContent = t.hintGeneric;
+    }
+
+    // Menu sheet labels
     document.getElementById('menuTitle').textContent = t.menuTitle;
-    document.getElementById('menuSubtitle').textContent = t.menuSubtitle;
-    document.getElementById('menuRules').innerHTML = t.menuRules.map((r, i) => i < 2 ? `<span>${r}</span><span style="color:var(--gold)">→</span>` : `<span>${r}</span>`).join('');
-    document.getElementById('btnStartPlay').textContent = t.menuPlay;
-    document.getElementById('menuControls').textContent = t.menuControls;
+    document.getElementById('menuDesc').textContent = t.menuDesc;
+    document.getElementById('btnLang').textContent = save.lang === 'ru' ? '🌐 RU → EN' : '🌐 EN → RU';
+    const bBeam = document.getElementById('btnBeam');
+    bBeam.textContent = showBeam ? t.beamOn : t.beamOff;
+    bBeam.classList.toggle('active', showBeam);
+    const bOv = document.getElementById('btnOverview');
+    bOv.textContent = overviewMode ? t.overviewOn : t.overviewOff;
+    bOv.classList.toggle('active', overviewMode);
+    document.getElementById('btnSound').textContent = sfx.enabled ? t.soundOn : t.soundOff;
+    document.getElementById('btnReset').textContent = t.resetStage;
+    document.getElementById('btnRestart').textContent = t.restart;
+    const bV = document.getElementById('btnView');
+    bV.textContent = t.viewMode;
+    bV.classList.toggle('active', !!save.viewMobile);
+    document.getElementById('btnCloseMenu').textContent = t.close;
 
     document.getElementById('wTitle').textContent = t.winTitle;
     document.getElementById('wDesc').textContent = t.winDesc;
-    document.getElementById('lblWLaunches').textContent = t.lblLaunches;
-    document.getElementById('lblWLight').textContent = t.lblLight;
-    document.getElementById('lblWHints').textContent = t.lblHints;
     document.getElementById('btnPlayAgain').textContent = t.playAgain;
     document.getElementById('btnReplayLast').textContent = t.replayLast;
-
-    if (pieces.length) updateHud();
-  }
-
-  function updateHud() {
-    const t = tr();
-    const st = STAGES[stageIdx];
-    phaseBadge.textContent = `${t.phaseShort} ${st.num}/5 · ${stName(st)}`;
-    const pct = gameComplete ? 100 : litFloorPercent();
-    lightPct.textContent = `${pct}% ☀`;
-    targetFill.style.width = pct + '%';
-    targetFill.classList.toggle('done', pct === 100);
-    renderDots();
-
-    const sim = simulateSalvo(starterId);
-    hudSockets.textContent = showBeam ? `${sim.nodesCount} / ${sim.totalNodes}` : `? / ${sim.totalNodes}`;
-    btnLaunch.classList.toggle('beam-ok', showBeam && sim.allFilled);
-    btnUndo.disabled = undoStack.length === 0 || isLaunching;
-
-    if (pickStartMode) {
-      deckHint.innerHTML = `<b style="color:var(--gold)">${t.pickActive}</b>`;
-    } else if (hintUsedOnStage) {
-      deckHint.innerHTML = `<b style="color:var(--gold)">${t.hintPrefix}</b> ${stHint(st)}`;
-    } else if (showBeam) {
-      deckHint.innerHTML = t.beamHint(sim.nodesCount, sim.totalNodes);
-    } else {
-      deckHint.innerHTML = t.idleHint(sim.nodesCount, sim.totalNodes);
-    }
   }
 
   function toScreenX(gx) { return viewW * 0.5 + (gx - cam.cx) * cam.zoom; }
   function toScreenY(gy) { return viewH * 0.5 + (gy - cam.cy) * cam.zoom; }
-  function cellFromEvent(e) {
-    const rect = canvas.getBoundingClientRect();
-    const px = e.clientX - rect.left, py = e.clientY - rect.top;
+  function cellAtLocal(px, py) {
     return {
       gx: Math.floor((px - viewW * 0.5) / cam.zoom + cam.cx),
       gy: Math.floor((py - viewH * 0.5) / cam.zoom + cam.cy),
     };
   }
-  function addFloat(gx, gy, text, color, scale = 1) {
-    floats.push({ gx, gy, text, color, scale, life: 1, vy: -0.95 });
-  }
-  function spawnBurst(gx, gy, color, count = 14) {
+  function addFloat(gx, gy, text, color, scale = 1) { floats.push({ gx, gy, text, color, scale, life: 1, vy: -0.95 }); }
+  function spawnBurst(gx, gy, color, count = 12) {
     for (let i = 0; i < count; i++) {
-      const a = Math.random() * Math.PI * 2, sp = 1.4 + Math.random() * 3.6;
-      particles.push({ gx, gy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: 2.2 + Math.random() * 3.0, color, life: 1 });
+      const a = Math.random() * Math.PI * 2, sp = 1.4 + Math.random() * 3.4;
+      particles.push({ gx, gy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: 2.2 + Math.random() * 2.8, color, life: 1 });
     }
   }
 
-  function buildSegments(waypoints) {
+  function buildSegments(wps) {
     const segs = []; let totalLen = 0;
-    for (let i = 0; i < waypoints.length - 1; i++) {
-      const a = waypoints[i], b = waypoints[i + 1];
-      const len = Math.abs(b.x - a.x) + Math.abs(b.y - a.y);
+    for (let i = 0; i < wps.length - 1; i++) {
+      const len = Math.abs(wps[i + 1].x - wps[i].x) + Math.abs(wps[i + 1].y - wps[i].y);
       if (len < 0.001) continue;
-      segs.push({ x1: a.x, y1: a.y, x2: b.x, y2: b.y, len, startDist: totalLen });
+      segs.push({ x1: wps[i].x, y1: wps[i].y, x2: wps[i + 1].x, y2: wps[i + 1].y, len, startDist: totalLen });
       totalLen += len;
     }
     return { segs, totalLen };
   }
-
   function startPieceTravel(st, idx, isReplay) {
     const p = pieces.find(q => q.id === st.id); if (!p) return;
     const { segs, totalLen } = buildSegments(st.waypoints);
     const col = PATH_COLORS[idx % PATH_COLORS.length];
-    p.z = p.step === 'slide' ? 0.25 : 0.45;
-    p.scale = 1.15;
-    p.anim = {
-      st, idx, col, segs, totalLen, dist: 0,
-      speed: p.step === 'slide' ? (isReplay ? 7.2 : 10.2) : (isReplay ? 5.6 : 7.8),
-      hitDone: new Set(), lastTrailX: p.rx, lastTrailY: p.ry,
-    };
+    p.z = p.step === 'slide' ? 0.25 : 0.42; p.scale = 1.15;
+    p.anim = { st, idx, col, segs, totalLen, dist: 0,
+      speed: p.step === 'slide' ? (isReplay ? 7.2 : 9.6) : (isReplay ? 5.6 : 7.6),
+      hitDone: new Set(), lastTrailX: p.rx, lastTrailY: p.ry };
     sfx.chain(idx);
   }
 
   function fireSalvo(isReplay = false) {
     if (isLaunching) return;
-    pickStartMode = false;
-    btnPickStart.classList.remove('picking');
-    if (!isReplay) { preSalvoSnap = snapshotPieces(); launchCount++; }
+    if (!isReplay) preSalvoSnap = snap();
+    holdState = null;
     const sim = simulateSalvo(starterId);
-    isLaunching = true;
-    btnLaunch.disabled = true;
-    btnUndo.disabled = true;
-    hitNodes = new Set();
-    travelTrails = [];
-
+    isLaunching = true; btnLaunch.disabled = true; btnUndo.disabled = true;
+    hitNodes = new Set(); travelTrails = [];
     sim.links.forEach((lk, i) => setTimeout(() => { linksFx.push({ ...lk, life: 1 }); }, i * 32));
     const stepMap = new Map(sim.steps.map((st, idx) => [st.id, { st, idx }]));
     salvoState = { sim, stepMap, triggered: new Set(), isReplay, waitFinish: 0 };
-
-    if (sim.steps.length > 0) {
-      salvoState.triggered.add(sim.steps[0].id);
-      startPieceTravel(sim.steps[0], 0, isReplay);
-    } else finishSalvo();
+    if (sim.steps.length > 0) { salvoState.triggered.add(sim.steps[0].id); startPieceTravel(sim.steps[0], 0, isReplay); }
+    else finishSalvo();
   }
 
   function finishSalvo() {
     if (!salvoState) return;
-    const sim = salvoState.sim;
-    const wasReplay = salvoState.isReplay;
-    salvoState = null;
-    isLaunching = false;
-    btnLaunch.disabled = false;
-
+    const sim = salvoState.sim, wasReplay = salvoState.isReplay;
+    salvoState = null; isLaunching = false; btnLaunch.disabled = false;
     if (sim.allFilled) {
-      if (wasReplay) {
-        winOverlay.classList.add('open');
-      } else {
-        // Seamless expansion! No popup interruption until 100% lit!
-        expandingWait = 0.55;
-      }
+      if (wasReplay) winOverlay.classList.add('open');
+      else expandingWait = 0.5;
     } else {
-      sfx.miss();
-      showToast(tr().missToast(sim.nodesCount, sim.totalNodes));
-      shake = Math.max(shake, 7);
-      // Restore pieces smoothly to pre-salvo positions so player can tweak immediately!
-      restorePieces(preSalvoSnap);
+      sfx.miss(); showToast(tr().missToast(sim.nodesCount, sim.totalNodes));
+      shake = Math.max(shake, 5);
+      restore(preSalvoSnap);
     }
   }
 
   function triggerHitEvent(ev, p) {
     if (ev.type === 'split') {
-      wavesFx.push({ x: ev.x, y: ev.y, r: 0.2, maxR: 2.0, color: '#b77cff', life: 1 });
-      spawnBurst(ev.x, ev.y, '#b77cff', 20);
-      addFloat(ev.x, ev.y - 0.35, tr().relayPop, '#e0bdff', 1.05);
+      wavesFx.push({ x: ev.x, y: ev.y, r: 0.2, maxR: 2.0, color: '#c592ff', life: 1 });
+      spawnBurst(ev.x, ev.y, '#c592ff', 16);
+      addFloat(ev.x, ev.y - 0.35, tr().relayPop, '#e8d0ff', 1.05);
       sfx.split();
     } else if (ev.type === 'rot' && p) {
       p.dir = ev.newDir; p.rAngle = ORTHO[ev.newDir].angle;
-      spawnBurst(ev.x, ev.y, '#ffd573', 10);
-      sfx.rotate();
-    } else if (ev.type === 'trigger' && salvoState) {
-      if (!salvoState.triggered.has(ev.targetId)) {
-        const entry = salvoState.stepMap.get(ev.targetId);
-        if (entry) {
-          salvoState.triggered.add(ev.targetId);
-          linksFx.push({ x1: ev.x, y1: ev.y, x2: ev.hitX, y2: ev.hitY, col: '#4cf0ff', life: 1 });
-          wavesFx.push({ x: ev.hitX, y: ev.hitY, r: 0.15, maxR: 0.95, color: '#4cf0ff', life: 1 });
-          spawnBurst((ev.x + ev.hitX) * 0.5, (ev.y + ev.hitY) * 0.5, '#7bf5ff', 10);
-          sfx.haptic(12);
-          startPieceTravel(entry.st, entry.idx, salvoState.isReplay);
-        }
+      spawnBurst(ev.x, ev.y, '#ffd573', 9); sfx.rotate();
+    } else if (ev.type === 'trigger' && salvoState && !salvoState.triggered.has(ev.targetId)) {
+      const entry = salvoState.stepMap.get(ev.targetId);
+      if (entry) {
+        salvoState.triggered.add(ev.targetId);
+        linksFx.push({ x1: ev.x, y1: ev.y, x2: ev.hitX, y2: ev.hitY, col: '#56e8ff', life: 1 });
+        wavesFx.push({ x: ev.hitX, y: ev.hitY, r: 0.15, maxR: 0.95, color: '#56e8ff', life: 1 });
+        spawnBurst((ev.x + ev.hitX) * 0.5, (ev.y + ev.hitY) * 0.5, '#8af2ff', 9);
+        sfx.haptic(12);
+        startPieceTravel(entry.st, entry.idx, salvoState.isReplay);
       }
     }
   }
@@ -1014,113 +779,176 @@
     if (!p || isLaunching) return;
     undoStack.push({ id: p.id, prevDir: p.dir });
     if (undoStack.length > 60) undoStack.shift();
-    p.dir = (p.dir + delta + 4) % 4;
-    p.scale = 1.15;
-    sfx.rotate();
-    updateHud();
+    p.dir = (p.dir + delta + 4) % 4; p.scale = 1.16;
+    sfx.rotate(); updateUI();
   }
 
   function resize() {
     const rect = boardWrap.getBoundingClientRect();
     const vvH = window.visualViewport ? window.visualViewport.height : window.innerHeight;
     const vvW = window.visualViewport ? window.visualViewport.width : window.innerWidth;
-    viewW = Math.max(260, Math.floor(rect.width || vvW - 20));
-    viewH = Math.max(160, Math.floor(rect.height || vvH - 220));
+    viewW = Math.max(260, Math.floor(rect.width || vvW - 18));
+    viewH = Math.max(160, Math.floor(rect.height || vvH - 180));
     const isCoarse = (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || vvW <= 768;
     dpr = Math.min(window.devicePixelRatio || 1, isCoarse ? 1.5 : 2);
-    canvas.style.width = viewW + 'px';
-    canvas.style.height = viewH + 'px';
-    canvas.width = Math.round(viewW * dpr);
-    canvas.height = Math.round(viewH * dpr);
-    if (litMask.length) computeCameraTarget(false, true);
+    canvas.style.width = viewW + 'px'; canvas.style.height = viewH + 'px';
+    canvas.width = Math.round(viewW * dpr); canvas.height = Math.round(viewH * dpr);
+    if (litMask.length) computeCamera(false, true);
   }
 
   function roundRect(x, y, w, h, r) {
-    ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.arcTo(x + w, y, x + w, y + h, r);
-    ctx.arcTo(x + w, y + h, x, y + h, r);
-    ctx.arcTo(x, y + h, x, y, r);
-    ctx.arcTo(x, y, x + w, y, r);
-    ctx.closePath();
+    ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
   }
-  function drawPieceShape(step, r) {
+
+  function drawFirefly(p, cx, cy, r, s) {
+    const isStart = p.id === starterId;
+    const bob = Math.sin(timeNow * 3.2 + p.id * 1.4) * (p.anim ? 0 : s * 0.025);
+    ctx.save();
+    ctx.translate(cx, cy + bob);
+
+    // Warm halo (no shadowBlur!)
+    if (isStart) {
+      const pulse = 0.72 + 0.28 * Math.sin(timeNow * 4.5);
+      ctx.strokeStyle = `rgba(255, 190, 80, ${0.3 * pulse})`; ctx.lineWidth = 7;
+      ctx.beginPath(); ctx.arc(0, 0, r + 5.5, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.arc(0, 0, r + 4.5, 0, Math.PI * 2); ctx.stroke();
+    } else if (p.id === hoveredId) {
+      ctx.strokeStyle = '#9efaff'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(0, 0, r + 3.5, 0, Math.PI * 2); ctx.stroke();
+    }
+
+    // 2s Hold charge ring
+    if (holdState && !holdState.fired && holdState.pieceId === p.id && holdState.elapsed > 0.16) {
+      const prog = Math.min(1, (holdState.elapsed - 0.16) / (HOLD_DURATION - 0.16));
+      const ringR = r + 10;
+      ctx.strokeStyle = 'rgba(255,200,87,0.25)'; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.arc(0, 0, ringR, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = '#ffc857'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.arc(0, 0, ringR, -Math.PI * 0.5, -Math.PI * 0.5 + prog * Math.PI * 2); ctx.stroke();
+    }
+
+    if (p.wakeGlow > 0.02) {
+      ctx.strokeStyle = '#56e8ff'; ctx.globalAlpha = Math.min(1, p.wakeGlow);
+      ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, 0, r + 8 * (1.3 - p.wakeGlow), 0, Math.PI * 2); ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+
+    // Body silhouette (hex = slide ∞, rounded sq = 2 steps, round = 1 step)
     ctx.beginPath();
-    if (step === 'slide') {
+    if (p.step === 'slide') {
       for (let i = 0; i < 6; i++) {
         const a = i * Math.PI / 3;
         if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r); else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
       }
       ctx.closePath();
-    } else if (step === 2) {
+    } else if (p.step === 2) {
       const rr = r * 0.36;
       ctx.moveTo(-r + rr, -r); ctx.arcTo(r, -r, r, r, rr); ctx.arcTo(r, r, -r, r, rr);
       ctx.arcTo(-r, r, -r, -r, rr); ctx.arcTo(-r, -r, r, -r, rr); ctx.closePath();
     } else {
       ctx.arc(0, 0, r, 0, Math.PI * 2);
     }
-  }
-  function drawChevrons(step, r) {
-    ctx.strokeStyle = '#fff'; ctx.lineWidth = Math.max(2.3, r * 0.16);
+
+    const g = ctx.createRadialGradient(-r * 0.25, -r * 0.3, r * 0.1, 0, 0, r);
+    if (isStart) { g.addColorStop(0, '#ffe184'); g.addColorStop(1, '#c9621a'); }
+    else if (p.step === 'slide') { g.addColorStop(0, '#78f2ff'); g.addColorStop(1, '#1c6d8c'); }
+    else if (p.step === 2) { g.addColorStop(0, '#ffd470'); g.addColorStop(1, '#8c5d14'); }
+    else { g.addColorStop(0, '#8fb8ff'); g.addColorStop(1, '#2b477a'); }
+    ctx.fillStyle = g;
+    ctx.strokeStyle = isStart ? '#fff0bd' : '#d2f6ff';
+    ctx.lineWidth = 2.2;
+    ctx.fill(); ctx.stroke();
+
+    // Cute directional face / eyes + crisp arrow looking where it'll fly!
+    ctx.save();
+    ctx.rotate(p.rAngle);
+    // Tiny friendly eyes behind the arrow tip
+    ctx.fillStyle = '#0c1628';
+    ctx.beginPath(); ctx.arc(-r * 0.16, -r * 0.26, Math.max(1.8, r * 0.11), 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(-r * 0.16, r * 0.26, Math.max(1.8, r * 0.11), 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.arc(-r * 0.13, -r * 0.28, Math.max(0.9, r * 0.045), 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(-r * 0.13, r * 0.24, Math.max(0.9, r * 0.045), 0, Math.PI * 2); ctx.fill();
+    // Crisp arrow nose
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(2.4, r * 0.16);
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    if (step === 'slide') {
+    if (p.step === 'slide') {
       ctx.beginPath();
-      ctx.moveTo(-r * 0.42, 0); ctx.lineTo(r * 0.24, 0);
-      ctx.moveTo(-r * 0.04, -r * 0.28); ctx.lineTo(r * 0.28, 0); ctx.lineTo(-r * 0.04, r * 0.28);
-      ctx.moveTo(r * 0.46, -r * 0.28); ctx.lineTo(r * 0.46, r * 0.28);
+      ctx.moveTo(r * 0.06, -r * 0.26); ctx.lineTo(r * 0.34, 0); ctx.lineTo(r * 0.06, r * 0.26);
+      ctx.moveTo(r * 0.5, -r * 0.26); ctx.lineTo(r * 0.5, r * 0.26);
       ctx.stroke();
-    } else if (step === 2) {
-      [-r * 0.22, r * 0.12].forEach(ox => {
-        ctx.beginPath();
-        ctx.moveTo(ox - r * 0.16, -r * 0.28); ctx.lineTo(ox + r * 0.14, 0); ctx.lineTo(ox - r * 0.16, r * 0.28);
-        ctx.stroke();
+    } else if (p.step === 2) {
+      [r * 0.04, r * 0.3].forEach(ox => {
+        ctx.beginPath(); ctx.moveTo(ox - r * 0.12, -r * 0.22); ctx.lineTo(ox + r * 0.14, 0); ctx.lineTo(ox - r * 0.12, r * 0.22); ctx.stroke();
       });
     } else {
-      ctx.beginPath();
-      ctx.moveTo(-r * 0.14, -r * 0.32); ctx.lineTo(r * 0.34, 0); ctx.lineTo(-r * 0.14, r * 0.32);
-      ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(r * 0.08, -r * 0.26); ctx.lineTo(r * 0.4, 0); ctx.lineTo(r * 0.08, r * 0.26); ctx.stroke();
     }
+    ctx.restore();
+
+    // Small step badge (∞ / 2 / 1)
+    const bx = Math.cos(p.rAngle + Math.PI) * r * 0.64;
+    const by = Math.sin(p.rAngle + Math.PI) * r * 0.64;
+    const br = Math.max(6.5, s * 0.12);
+    ctx.fillStyle = '#0c1526'; ctx.strokeStyle = isStart ? '#ffd166' : '#8aefff'; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.font = `900 ${Math.round(br * 1.25)}px 'Segoe UI', system-ui, sans-serif`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(p.step === 'slide' ? '∞' : String(p.step), bx, by + 0.5);
+
+    if (p.flash > 0.02) { ctx.globalAlpha = p.flash * 0.6; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill(); }
+    ctx.restore();
   }
 
   function drawFrame(ts) {
     const dt = lastFrameTs ? Math.min(0.05, Math.max(0.004, (ts - lastFrameTs) * 0.001)) : 0.016;
-    lastFrameTs = ts;
-    timeNow = ts * 0.001;
+    lastFrameTs = ts; timeNow = ts * 0.001;
 
     if (toastTimer > 0) { toastTimer -= dt; if (toastTimer <= 0) toastEl.classList.remove('show'); }
     if (expandingWait > 0) { expandingWait -= dt; if (expandingWait <= 0) expandToNextStage(); }
 
-    // Smooth camera
+    // 2s hold activation check
+    if (holdState && !holdState.fired && !isLaunching) {
+      holdState.elapsed += dt;
+      if (holdState.elapsed >= HOLD_DURATION) {
+        holdState.fired = true;
+        const hp = pieces.find(q => q.id === holdState.pieceId);
+        if (hp) {
+          starterId = hp.id; hp.scale = 1.32; hp.flash = 0.85;
+          if (touchDrag) touchDrag.pieceId = null;
+          if (mouseDrag) mouseDrag.pieceId = null;
+          wavesFx.push({ x: hp.x, y: hp.y, r: 0.2, maxR: 1.8, color: '#ffc857', life: 1 });
+          spawnBurst(hp.x, hp.y, '#ffc857', 14);
+          addFloat(hp.x, hp.y - 0.42, tr().starterSet, '#ffe082', 1.1);
+          sfx.pick(); sfx.haptic(28); updateUI();
+        }
+      }
+    }
+
     cam.cx += (cam.targetCx - cam.cx) * Math.min(1, dt * 6);
     cam.cy += (cam.targetCy - cam.cy) * Math.min(1, dt * 6);
     cam.zoom += (cam.targetZoom - cam.zoom) * Math.min(1, dt * 6);
 
-    // Smoothly animate cell illumination 0..1!
-    for (let y = 0; y < GRID_H; y++) {
-      for (let x = 0; x < GRID_W; x++) {
-        const tgt = litMask[y][x] ? 1 : 0;
-        lightLevel[y][x] += (tgt - lightLevel[y][x]) * Math.min(1, dt * 2.8);
-      }
+    for (let y = 0; y < GRID_H; y++) for (let x = 0; x < GRID_W; x++) {
+      lightLevel[y][x] += ((litMask[y][x] ? 1 : 0) - lightLevel[y][x]) * Math.min(1, dt * 2.8);
     }
 
-    // Update piece travel
     let anyMoving = false;
     pieces.forEach(p => {
-      if (p.wakeGlow > 0) p.wakeGlow = Math.max(0, p.wakeGlow - dt * 1.4);
+      if (p.wakeGlow > 0) p.wakeGlow = Math.max(0, p.wakeGlow - dt * 1.3);
       if (p.anim) {
-        anyMoving = true;
-        const an = p.anim;
-        an.dist += an.speed * dt;
+        anyMoving = true; const an = p.anim; an.dist += an.speed * dt;
         if (an.segs.length > 0) {
-          const clamped = Math.min(an.dist, an.totalLen);
-          let curSeg = an.segs[an.segs.length - 1];
-          for (const sg of an.segs) { if (clamped <= sg.startDist + sg.len) { curSeg = sg; break; } }
-          const frac = curSeg.len > 0 ? Math.max(0, Math.min(1, (clamped - curSeg.startDist) / curSeg.len)) : 1;
-          p.rx = curSeg.x1 + (curSeg.x2 - curSeg.x1) * frac;
-          p.ry = curSeg.y1 + (curSeg.y2 - curSeg.y1) * frac;
-          p.dir = Math.abs(curSeg.x2 - curSeg.x1) >= Math.abs(curSeg.y2 - curSeg.y1)
-            ? (curSeg.x2 >= curSeg.x1 ? 1 : 3) : (curSeg.y2 >= curSeg.y1 ? 2 : 0);
-          if (Math.hypot(p.rx - an.lastTrailX, p.ry - an.lastTrailY) >= 0.08) {
+          const cl = Math.min(an.dist, an.totalLen);
+          let seg = an.segs[an.segs.length - 1];
+          for (const sg of an.segs) if (cl <= sg.startDist + sg.len) { seg = sg; break; }
+          const f = seg.len > 0 ? Math.max(0, Math.min(1, (cl - seg.startDist) / seg.len)) : 1;
+          p.rx = seg.x1 + (seg.x2 - seg.x1) * f; p.ry = seg.y1 + (seg.y2 - seg.y1) * f;
+          p.dir = Math.abs(seg.x2 - seg.x1) >= Math.abs(seg.y2 - seg.y1) ? (seg.x2 >= seg.x1 ? 1 : 3) : (seg.y2 >= seg.y1 ? 2 : 0);
+          if (Math.hypot(p.rx - an.lastTrailX, p.ry - an.lastTrailY) >= 0.09) {
             travelTrails.push({ x1: an.lastTrailX, y1: an.lastTrailY, x2: p.rx, y2: p.ry, col: an.col, life: 1 });
             an.lastTrailX = p.rx; an.lastTrailY = p.ry;
           }
@@ -1131,38 +959,29 @@
             an.hitDone.add(ei); triggerHitEvent(ev, p);
           }
         });
-        p.z = (p.step !== 'slide' && an.totalLen > 0) ? Math.sin(Math.min(1, an.dist / an.totalLen) * Math.PI) * 0.5 : 0.22;
+        p.z = (p.step !== 'slide' && an.totalLen > 0) ? Math.sin(Math.min(1, an.dist / an.totalLen) * Math.PI) * 0.48 : 0.2;
         if (an.dist >= an.totalLen) {
           const st = an.st;
           p.x = st.toX; p.y = st.toY; p.rx = st.toX; p.ry = st.toY;
           p.dir = st.dirAfter; p.z = 0; p.scale = 1.28; p.flash = 0.9;
-          shake = Math.max(shake, st.endedInSocket ? 6 : 3.5);
-          wavesFx.push({ x: st.toX, y: st.toY, r: 0.2, maxR: 1.5, color: st.endedInSocket ? '#4ce399' : an.col, life: 1 });
-          if (st.endedInSocket) { hitNodes.add(`${st.toX},${st.toY}`); spawnBurst(st.toX, st.toY, '#4ce399', 16); sfx.node(); }
-          else spawnBurst(st.toX, st.toY, an.col, 10);
+          shake = Math.max(shake, st.endedInSocket ? 5 : 3);
+          wavesFx.push({ x: st.toX, y: st.toY, r: 0.2, maxR: 1.5, color: st.endedInSocket ? '#5be8a6' : an.col, life: 1 });
+          if (st.endedInSocket) { hitNodes.add(`${st.toX},${st.toY}`); spawnBurst(st.toX, st.toY, '#ffc857', 14); sfx.lantern(); }
           p.anim = null;
         }
       } else {
         p.rx += (p.x - p.rx) * 0.28; p.ry += (p.y - p.ry) * 0.28; p.z *= 0.86;
       }
       let diff = ORTHO[p.dir].angle - p.rAngle;
-      while (diff > Math.PI) diff -= Math.PI * 2;
-      while (diff < -Math.PI) diff += Math.PI * 2;
+      while (diff > Math.PI) diff -= Math.PI * 2; while (diff < -Math.PI) diff += Math.PI * 2;
       p.rAngle += diff * 0.34;
-      p.scale += (1 - p.scale) * 0.18;
-      p.flash = Math.max(0, p.flash - 0.06);
+      p.scale += (1 - p.scale) * 0.18; p.flash = Math.max(0, p.flash - 0.06);
     });
 
     if (salvoState && !anyMoving) {
-      const nextUntrig = salvoState.sim.steps.find(st => !salvoState.triggered.has(st.id));
-      if (nextUntrig) {
-        const entry = salvoState.stepMap.get(nextUntrig.id);
-        salvoState.triggered.add(nextUntrig.id);
-        startPieceTravel(entry.st, entry.idx, salvoState.isReplay);
-      } else {
-        salvoState.waitFinish += dt;
-        if (salvoState.waitFinish >= 0.36) finishSalvo();
-      }
+      const nextU = salvoState.sim.steps.find(st => !salvoState.triggered.has(st.id));
+      if (nextU) { const e = salvoState.stepMap.get(nextU.id); salvoState.triggered.add(nextU.id); startPieceTravel(e.st, e.idx, salvoState.isReplay); }
+      else { salvoState.waitFinish += dt; if (salvoState.waitFinish >= 0.36) finishSalvo(); }
     }
 
     shake *= 0.84; if (shake < 0.2) shake = 0;
@@ -1172,197 +991,121 @@
     for (let i = linksFx.length - 1; i >= 0; i--) { linksFx[i].life -= 0.04; if (linksFx[i].life <= 0) linksFx.splice(i, 1); }
     for (let i = floats.length - 1; i >= 0; i--) { const f = floats[i]; f.gy += f.vy * dt * 1.1; f.life -= 0.024; if (f.life <= 0) floats.splice(i, 1); }
 
-    ctx.save();
-    ctx.scale(dpr, dpr);
-    ctx.fillStyle = '#03060e';
-    ctx.fillRect(0, 0, viewW, viewH);
+    ctx.save(); ctx.scale(dpr, dpr);
+    ctx.fillStyle = '#060a14'; ctx.fillRect(0, 0, viewW, viewH);
     if (shake > 0) ctx.translate((Math.random() - 0.5) * shake * 2, (Math.random() - 0.5) * shake * 2);
     const s = cam.zoom;
 
-    // 1. Grid tiles with real illumination level (unlit = mysterious dark silhouette!)
-    for (let y = 0; y < GRID_H; y++) {
-      for (let x = 0; x < GRID_W; x++) {
-        const px = toScreenX(x), py = toScreenY(y);
-        if (px + s < -2 || px > viewW + 2 || py + s < -2 || py > viewH + 2) continue;
-        const cx = px + s * 0.5, cy = py + s * 0.5;
-        const ch = GRID[y][x];
-        const lv = lightLevel[y][x];
+    // 1. Cozy Night Yard Tiles & Lanterns (zero shadowBlur!)
+    for (let y = 0; y < GRID_H; y++) for (let x = 0; x < GRID_W; x++) {
+      const px = toScreenX(x), py = toScreenY(y);
+      if (px + s < -2 || px > viewW + 2 || py + s < -2 || py > viewH + 2) continue;
+      const cx = px + s * 0.5, cy = py + s * 0.5;
+      const ch = GRID[y][x], lv = lightLevel[y][x];
 
-        if (ch === '#') {
-          ctx.fillStyle = lv > 0.15 ? ((x + y) % 2 ? '#1c2d48' : '#203250') : '#080e1a';
-          ctx.fillRect(px, py, s, s);
-          if (lv > 0.15) {
-            ctx.strokeStyle = `rgba(110,210,255,${0.09 * lv})`;
-            ctx.lineWidth = 1; ctx.strokeRect(px + 2, py + 2, s - 4, s - 4);
-          }
-          continue;
-        }
-
-        // Floor: dark dormant slate vs warm energized cyber-slate!
-        ctx.fillStyle = (x + y) % 2 ? '#050a14' : '#040810';
+      if (ch === '#') {
+        ctx.fillStyle = lv > 0.15 ? ((x + y) % 2 ? '#23314a' : '#283854') : '#0b111e';
         ctx.fillRect(px, py, s, s);
-        if (lv > 0.01) {
-          ctx.save();
-          ctx.globalAlpha = lv;
-          ctx.fillStyle = (x + y) % 2 ? '#122038' : '#0e1a2e';
-          ctx.fillRect(px, py, s, s);
-          ctx.strokeStyle = 'rgba(255,212,120,0.12)';
-          ctx.lineWidth = 1; ctx.strokeRect(px + 0.5, py + 0.5, s - 1, s - 1);
-          ctx.restore();
+        continue;
+      }
+      ctx.fillStyle = (x + y) % 2 ? '#080e1a' : '#070c16';
+      ctx.fillRect(px, py, s, s);
+      if (lv > 0.01) {
+        ctx.save(); ctx.globalAlpha = lv;
+        ctx.fillStyle = (x + y) % 2 ? '#1c2a42' : '#17243a';
+        ctx.fillRect(px, py, s, s);
+        ctx.strokeStyle = 'rgba(255,216,138,0.12)'; ctx.lineWidth = 1;
+        ctx.strokeRect(px + 0.5, py + 0.5, s - 1, s - 1);
+        ctx.restore();
+      }
+      if (ch === 'r' || ch === 'l') {
+        ctx.save(); ctx.translate(cx, cy); ctx.globalAlpha = 0.25 + 0.75 * lv;
+        ctx.fillStyle = 'rgba(255,200,87,0.18)'; ctx.strokeStyle = '#ffd573'; ctx.lineWidth = Math.max(1.8, s * 0.038);
+        ctx.beginPath(); ctx.arc(0, 0, s * 0.34, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fff3cf'; ctx.font = `900 ${Math.round(s * 0.4)}px 'Segoe UI', system-ui, sans-serif`;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(ch === 'r' ? '↻' : '↺', 0, 1);
+        ctx.restore();
+      } else if (ch === 's') {
+        ctx.save(); ctx.translate(cx, cy); ctx.globalAlpha = 0.22 + 0.78 * lv;
+        ctx.fillStyle = 'rgba(197,146,255,0.22)'; ctx.strokeStyle = '#cfa0ff'; ctx.lineWidth = Math.max(1.8, s * 0.038);
+        ctx.beginPath();
+        for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 + Math.PI / 8, rr = s * 0.36; if (i === 0) ctx.moveTo(Math.cos(a) * rr, Math.sin(a) * rr); else ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); }
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.font = `900 ${Math.round(s * 0.34)}px 'Segoe UI', system-ui, sans-serif`;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('✦', 0, 1);
+        ctx.restore();
+      }
+      if (activeSockets.has(`${x},${y}`) && lv > 0.1) {
+        const lit = hitNodes.has(`${x},${y}`);
+        const pulse = 0.75 + 0.25 * Math.sin(timeNow * 3.5 + x);
+        ctx.save(); ctx.globalAlpha = lv;
+        // Cozy paper lantern target!
+        if (lit) {
+          ctx.fillStyle = 'rgba(91,232,166,0.22)';
+          ctx.beginPath(); ctx.arc(cx, cy, s * 0.46, 0, Math.PI * 2); ctx.fill();
         } else {
-          // Faint blueprint grid inside dark fog so player senses the unseen reactor!
-          ctx.strokeStyle = 'rgba(76,220,255,0.03)';
-          ctx.lineWidth = 1; ctx.strokeRect(px + 1, py + 1, s - 2, s - 2);
+          ctx.fillStyle = `rgba(255,200,87,${0.09 * pulse})`;
+          ctx.beginPath(); ctx.arc(cx, cy, s * 0.44, 0, Math.PI * 2); ctx.fill();
         }
-
-        // Interactive tiles (dimly visible in fog, radiant in light!)
-        if (ch === 'r' || ch === 'l') {
-          ctx.save();
-          ctx.translate(cx, cy);
-          ctx.globalAlpha = 0.22 + 0.78 * lv;
-          ctx.fillStyle = lv > 0.3 ? 'rgba(255,196,77,0.18)' : 'rgba(255,196,77,0.04)';
-          ctx.strokeStyle = lv > 0.3 ? '#ffd573' : 'rgba(255,196,77,0.28)';
-          ctx.lineWidth = Math.max(1.8, s * 0.038);
-          ctx.beginPath(); ctx.arc(0, 0, s * 0.34, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = '#fff0c2';
-          ctx.font = `900 ${Math.round(s * 0.4)}px 'Segoe UI', system-ui, sans-serif`;
-          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.fillText(ch === 'r' ? '↻' : '↺', 0, 1);
-          ctx.restore();
-        } else if (ch === 's') {
-          const pulse = 0.75 + 0.25 * Math.sin(timeNow * 5);
-          ctx.save();
-          ctx.translate(cx, cy);
-          ctx.globalAlpha = 0.2 + 0.8 * lv;
-          ctx.fillStyle = lv > 0.3 ? 'rgba(183,124,255,0.24)' : 'rgba(183,124,255,0.05)';
-          if (lv > 0.3) {
-            ctx.strokeStyle = `rgba(183,124,255,${0.28 * pulse * lv})`;
-            ctx.lineWidth = Math.max(5, s * 0.11);
-            ctx.beginPath();
-            for (let i = 0; i < 8; i++) {
-              const a = i * Math.PI / 4 + Math.PI / 8, rr = s * 0.38;
-              if (i === 0) ctx.moveTo(Math.cos(a) * rr, Math.sin(a) * rr); else ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
-            }
-            ctx.closePath(); ctx.stroke();
-          }
-          ctx.strokeStyle = '#c89bff';
-          ctx.lineWidth = Math.max(1.8, s * 0.038);
-          ctx.beginPath();
-          for (let i = 0; i < 8; i++) {
-            const a = i * Math.PI / 4 + Math.PI / 8, rr = s * 0.36;
-            if (i === 0) ctx.moveTo(Math.cos(a) * rr, Math.sin(a) * rr); else ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
-          }
-          ctx.closePath(); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = '#fff';
-          ctx.font = `900 ${Math.round(s * 0.34)}px 'Segoe UI', system-ui, sans-serif`;
-          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.fillText('✦', 0, 1);
-          ctx.restore();
-        }
-
-        // Active sockets inside lit area
-        if (activeSockets.has(`${x},${y}`) && lv > 0.1) {
-          const lit = hitNodes.has(`${x},${y}`);
-          ctx.save();
-          ctx.globalAlpha = lv;
-          ctx.fillStyle = lit ? 'rgba(76,227,153,0.32)' : 'rgba(255,196,77,0.1)';
-          if (lit) {
-            ctx.strokeStyle = 'rgba(76,227,153,0.28)';
-            ctx.lineWidth = Math.max(6, s * 0.12);
-            roundRect(px + 3, py + 3, s - 6, s - 6, 10);
-            ctx.stroke();
-          }
-          ctx.strokeStyle = lit ? '#6dffb5' : 'rgba(255,212,110,0.68)';
-          ctx.lineWidth = Math.max(2, s * 0.042);
-          roundRect(px + 4, py + 4, s - 8, s - 8, 9);
-          ctx.fill(); ctx.stroke();
-          ctx.beginPath(); ctx.arc(cx, cy, s * 0.14, 0, Math.PI * 2);
-          ctx.fillStyle = lit ? '#b8ffda' : 'rgba(255,212,110,0.5)';
-          ctx.fill();
-          ctx.restore();
-        }
-
-        // Subtle glowing boundary where lit floor meets unlit dark floor!
-        if (lv > 0.45) {
-          ctx.strokeStyle = 'rgba(255, 208, 108, 0.36)';
-          ctx.lineWidth = 2;
-          if (x > 0 && GRID[y][x - 1] !== '#' && !litMask[y][x - 1]) { ctx.beginPath(); ctx.moveTo(px + 1, py); ctx.lineTo(px + 1, py + s); ctx.stroke(); }
-          if (x < GRID_W - 1 && GRID[y][x + 1] !== '#' && !litMask[y][x + 1]) { ctx.beginPath(); ctx.moveTo(px + s - 1, py); ctx.lineTo(px + s - 1, py + s); ctx.stroke(); }
-          if (y > 0 && GRID[y - 1][x] !== '#' && !litMask[y - 1][x]) { ctx.beginPath(); ctx.moveTo(px, py + 1); ctx.lineTo(px + s, py + 1); ctx.stroke(); }
-          if (y < GRID_H - 1 && GRID[y + 1][x] !== '#' && !litMask[y + 1][x]) { ctx.beginPath(); ctx.moveTo(px, py + s - 1); ctx.lineTo(px + s, py + s - 1); ctx.stroke(); }
-        }
+        ctx.fillStyle = lit ? 'rgba(91,232,166,0.34)' : 'rgba(255,196,77,0.14)';
+        ctx.strokeStyle = lit ? '#79f5ba' : '#ffd275'; ctx.lineWidth = Math.max(2, s * 0.044);
+        roundRect(px + 5, py + 5, s - 10, s - 10, 11); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.arc(cx, cy, s * 0.14, 0, Math.PI * 2);
+        ctx.fillStyle = lit ? '#d0ffea' : '#ffe29e'; ctx.fill();
+        ctx.restore();
+      }
+      // Warm glow edge separating lit yard from night fog
+      if (lv > 0.45) {
+        ctx.strokeStyle = 'rgba(255, 212, 120, 0.32)'; ctx.lineWidth = 2;
+        if (x > 0 && GRID[y][x - 1] !== '#' && !litMask[y][x - 1]) { ctx.beginPath(); ctx.moveTo(px + 1, py); ctx.lineTo(px + 1, py + s); ctx.stroke(); }
+        if (x < GRID_W - 1 && GRID[y][x + 1] !== '#' && !litMask[y][x + 1]) { ctx.beginPath(); ctx.moveTo(px + s - 1, py); ctx.lineTo(px + s - 1, py + s); ctx.stroke(); }
+        if (y > 0 && GRID[y - 1][x] !== '#' && !litMask[y - 1][x]) { ctx.beginPath(); ctx.moveTo(px, py + 1); ctx.lineTo(px + s, py + 1); ctx.stroke(); }
+        if (y < GRID_H - 1 && GRID[y + 1][x] !== '#' && !litMask[y + 1][x]) { ctx.beginPath(); ctx.moveTo(px, py + s - 1); ctx.lineTo(px + s, py + s - 1); ctx.stroke(); }
       }
     }
 
-    // 2. Fast Soft Radial Light Pools around lit pieces (zero shadowBlur!)
-    ctx.save();
+    // Soft light pools around lit fireflies
     pieces.forEach(p => {
       const cx = toScreenX(p.rx + 0.5), cy = toScreenY(p.ry + 0.5);
-      const rad = s * (p.id === starterId ? 1.55 : 1.15);
-      ctx.fillStyle = p.id === starterId ? 'rgba(255,155,75,0.085)' : 'rgba(76,240,255,0.055)';
-      ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = p.id === starterId ? 'rgba(255,155,75,0.12)' : 'rgba(76,240,255,0.075)';
-      ctx.beginPath(); ctx.arc(cx, cy, rad * 0.55, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = p.id === starterId ? 'rgba(255,190,85,0.09)' : 'rgba(86,232,255,0.05)';
+      ctx.beginPath(); ctx.arc(cx, cy, s * 1.25, 0, Math.PI * 2); ctx.fill();
     });
-    ctx.restore();
 
-    // 3. Trajectories: PURE PUZZLE short aim ticks by default, FULL colored beam only when 👁 toggled ON!
+    // Optional Beam Preview (OFF by default!) or subtle direction whisker
     if (!isLaunching) {
       if (showBeam) {
         const sim = simulateSalvo(starterId);
-        const activeIds = new Set(sim.steps.map(st => st.id));
-        ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-        pieces.forEach(p => {
-          if (activeIds.has(p.id)) return;
-          const dv = ORTHO[p.dir];
-          const x1 = toScreenX(p.x + 0.5), y1 = toScreenY(p.y + 0.5);
-          ctx.strokeStyle = 'rgba(255,255,255,0.26)'; ctx.lineWidth = 2.4; ctx.setLineDash([5, 6]);
-          ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1 + dv.dx * s * 0.72, y1 + dv.dy * s * 0.72); ctx.stroke();
-          ctx.setLineDash([]);
-        });
         sim.steps.forEach((st, idx) => {
           if (st.waypoints.length < 2) return;
           const col = PATH_COLORS[idx % PATH_COLORS.length];
-          ctx.strokeStyle = col; ctx.globalAlpha = 0.88;
-          ctx.lineWidth = Math.max(2.8, s * 0.068);
-          ctx.setLineDash([s * 0.14, s * 0.08]); ctx.lineDashOffset = -timeNow * 42;
+          ctx.save(); ctx.strokeStyle = col; ctx.globalAlpha = 0.85;
+          ctx.lineWidth = Math.max(2.8, s * 0.068); ctx.setLineDash([s * 0.14, s * 0.08]); ctx.lineDashOffset = -timeNow * 40;
           ctx.beginPath();
-          st.waypoints.forEach((wp, wi) => {
-            const wx = toScreenX(wp.x + 0.5), wy = toScreenY(wp.y + 0.5);
-            if (wi === 0) ctx.moveTo(wx, wy); else ctx.lineTo(wx, wy);
-          });
+          st.waypoints.forEach((wp, wi) => { const wx = toScreenX(wp.x + 0.5), wy = toScreenY(wp.y + 0.5); if (wi === 0) ctx.moveTo(wx, wy); else ctx.lineTo(wx, wy); });
           ctx.stroke(); ctx.setLineDash([]);
           const last = st.waypoints[st.waypoints.length - 1];
           const ex = toScreenX(last.x + 0.5), ey = toScreenY(last.y + 0.5);
-          ctx.globalAlpha = 0.96;
-          ctx.fillStyle = st.endedInSocket ? 'rgba(76,227,153,0.22)' : 'rgba(255,107,122,0.18)';
-          ctx.strokeStyle = st.endedInSocket ? '#4ce399' : '#ff6b7a'; ctx.lineWidth = 2.4;
-          ctx.beginPath(); ctx.arc(ex, ey, s * 0.27, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = '#070f1d'; ctx.strokeStyle = col; ctx.lineWidth = 1.6;
-          ctx.beginPath(); ctx.arc(ex, ey, s * 0.17, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = '#fff'; ctx.font = `900 ${Math.round(s * 0.22)}px 'Segoe UI', system-ui, sans-serif`;
-          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.fillText(String(idx + 1), ex, ey + 0.5);
+          ctx.fillStyle = st.endedInSocket ? 'rgba(91,232,166,0.22)' : 'rgba(255,107,122,0.18)';
+          ctx.strokeStyle = st.endedInSocket ? '#5be8a6' : '#ff6b7a'; ctx.lineWidth = 2.4;
+          ctx.beginPath(); ctx.arc(ex, ey, s * 0.25, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#0c1526'; ctx.beginPath(); ctx.arc(ex, ey, s * 0.16, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = `900 ${Math.round(s * 0.21)}px 'Segoe UI', system-ui, sans-serif`;
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(idx + 1), ex, ey + 0.5);
+          ctx.restore();
         });
-        ctx.restore();
       } else {
-        // Pure puzzle mode: only subtle local direction whisker on hovered / starter piece!
         pieces.forEach(p => {
           if (p.id !== hoveredId && p.id !== starterId) return;
-          const dv = ORTHO[p.dir];
-          const x1 = toScreenX(p.x + 0.5), y1 = toScreenY(p.y + 0.5);
-          const dist = p.step === 'slide' ? 0.9 : p.step;
-          ctx.save();
-          ctx.strokeStyle = p.id === starterId ? 'rgba(255,175,90,0.58)' : 'rgba(150,245,255,0.42)';
-          ctx.lineWidth = 2.4; ctx.setLineDash([5, 5]);
+          const dv = ORTHO[p.dir], x1 = toScreenX(p.x + 0.5), y1 = toScreenY(p.y + 0.5);
+          ctx.save(); ctx.strokeStyle = p.id === starterId ? 'rgba(255,205,105,0.62)' : 'rgba(150,245,255,0.45)';
+          ctx.lineWidth = 2.5; ctx.setLineDash([5, 5]);
           ctx.beginPath(); ctx.moveTo(x1 + dv.dx * s * 0.36, y1 + dv.dy * s * 0.36);
-          ctx.lineTo(x1 + dv.dx * s * Math.min(dist, 2.2), y1 + dv.dy * s * Math.min(dist, 2.2));
-          ctx.stroke(); ctx.restore();
+          ctx.lineTo(x1 + dv.dx * s * 1.15, y1 + dv.dy * s * 1.15); ctx.stroke(); ctx.restore();
         });
       }
     }
 
-    // 4. Trails, waves, links (fast layered strokes — zero mobile shadowBlur!)
+    // Trails, waves, links
     travelTrails.forEach(tr => {
       ctx.save(); ctx.strokeStyle = tr.col; ctx.globalAlpha = Math.max(0, tr.life * 0.62);
       ctx.lineWidth = Math.max(3, s * 0.18 * tr.life); ctx.lineCap = 'round';
@@ -1370,89 +1113,36 @@
       ctx.lineTo(toScreenX(tr.x2 + 0.5), toScreenY(tr.y2 + 0.5)); ctx.stroke(); ctx.restore();
     });
     wavesFx.forEach(w => {
-      ctx.save(); ctx.strokeStyle = w.color; ctx.globalAlpha = w.life * 0.72; ctx.lineWidth = 3;
+      ctx.save(); ctx.strokeStyle = w.color; ctx.globalAlpha = w.life * 0.7; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.arc(toScreenX(w.x + 0.5), toScreenY(w.y + 0.5), w.r * s * 0.65, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
     });
     linksFx.forEach(lk => {
-      ctx.save(); ctx.strokeStyle = lk.col; ctx.globalAlpha = lk.life; ctx.lineWidth = 3.6;
+      ctx.save(); ctx.strokeStyle = lk.col; ctx.globalAlpha = lk.life; ctx.lineWidth = 3.5;
       ctx.beginPath(); ctx.moveTo(toScreenX(lk.x1 + 0.5), toScreenY(lk.y1 + 0.5));
       ctx.lineTo(toScreenX(lk.x2 + 0.5), toScreenY(lk.y2 + 0.5)); ctx.stroke(); ctx.restore();
     });
 
-    // 5. Dormant ghost hints for future stage pieces inside dark fog (sparks curiosity!)
-    for (let si = stageIdx + 1; si < STAGES.length; si++) {
-      STAGES[si].addPieces.forEach(ap => {
-        if (litMask[ap.y][ap.x]) return;
-        const cx = toScreenX(ap.x + 0.5), cy = toScreenY(ap.y + 0.5);
-        ctx.save(); ctx.globalAlpha = 0.2;
-        ctx.strokeStyle = 'rgba(130,190,255,0.4)'; ctx.lineWidth = 1.5; ctx.setLineDash([3, 3]);
-        ctx.beginPath(); ctx.arc(cx, cy, s * 0.26, 0, Math.PI * 2); ctx.stroke();
-        ctx.restore();
-      });
-    }
-
-    // 6. Active Live Pieces (ZERO locked/dead pieces — ALL can be rotated and combined!)
+    // Fireflies
     pieces.forEach(p => {
-      const cx = toScreenX(p.rx + 0.5), cy = toScreenY(p.ry + 0.5);
-      const r = s * 0.36 * p.scale * (1 + p.z * 0.24);
-      const isStart = p.id === starterId;
-      const isHov = p.id === hoveredId;
-
-      ctx.save();
-      ctx.fillStyle = 'rgba(0,0,0,0.48)';
-      ctx.beginPath(); ctx.arc(cx + 2, cy + 4 + p.z * 5, r * 0.94, 0, Math.PI * 2); ctx.fill();
-      ctx.restore();
-
-      ctx.save(); ctx.translate(cx, cy);
-      if (pickStartMode) {
-        const pulse = 0.65 + 0.35 * Math.sin(timeNow * 8);
-        ctx.strokeStyle = `rgba(255,196,77,${0.32 * pulse})`; ctx.lineWidth = 7;
-        ctx.beginPath(); ctx.arc(0, 0, r + 6, 0, Math.PI * 2); ctx.stroke();
-        ctx.strokeStyle = '#ffc44d'; ctx.lineWidth = 2.6; ctx.setLineDash([4, 3]);
-        ctx.beginPath(); ctx.arc(0, 0, r + 6, 0, Math.PI * 2); ctx.stroke();
-        ctx.setLineDash([]);
-      } else if (isStart) {
-        const pulse = 0.72 + 0.28 * Math.sin(timeNow * 5);
-        ctx.strokeStyle = `rgba(255,120,44,${0.3 * pulse})`; ctx.lineWidth = 8;
-        drawPieceShape(p.step, r + 5.2); ctx.stroke();
-        ctx.strokeStyle = '#ff9852'; ctx.lineWidth = 3;
-        drawPieceShape(p.step, r + 4.6); ctx.stroke();
-      } else if (isHov) {
-        ctx.strokeStyle = '#9efaff'; ctx.lineWidth = 2.1;
-        drawPieceShape(p.step, r + 3.5); ctx.stroke();
-      }
-      if (p.wakeGlow > 0.02) {
-        ctx.strokeStyle = '#4cf0ff'; ctx.globalAlpha = Math.min(1, p.wakeGlow);
-        ctx.lineWidth = 3.2; ctx.beginPath(); ctx.arc(0, 0, r + 8 * (1.4 - p.wakeGlow), 0, Math.PI * 2); ctx.stroke();
-        ctx.globalAlpha = 1;
-      }
-
-      const g = ctx.createRadialGradient(-r * 0.25, -r * 0.3, r * 0.1, 0, 0, r);
-      if (isStart) { g.addColorStop(0, '#ff9a5c'); g.addColorStop(1, '#7a251c'); }
-      else if (p.step === 'slide') { g.addColorStop(0, '#2cd4e8'); g.addColorStop(1, '#104961'); }
-      else if (p.step === 2) { g.addColorStop(0, '#f5c04f'); g.addColorStop(1, '#6b4710'); }
-      else { g.addColorStop(0, '#5a78a8'); g.addColorStop(1, '#1f2e48'); }
-      ctx.fillStyle = g;
-      ctx.strokeStyle = isStart ? '#ffd59a' : '#9edfff';
-      ctx.lineWidth = 2.1;
-      drawPieceShape(p.step, r); ctx.fill(); ctx.stroke();
-
-      ctx.save(); ctx.rotate(p.rAngle); drawChevrons(p.step, r); ctx.restore();
-
-      const bx = Math.cos(p.rAngle + Math.PI) * r * 0.62;
-      const by = Math.sin(p.rAngle + Math.PI) * r * 0.62;
-      const br = Math.max(6.5, s * 0.125);
-      ctx.fillStyle = '#070f1d'; ctx.strokeStyle = isStart ? '#ffc44d' : '#7bf5ff'; ctx.lineWidth = 1.4;
-      ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#fff'; ctx.font = `900 ${Math.round(br * 1.25)}px 'Segoe UI', system-ui, sans-serif`;
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(p.step === 'slide' ? '∞' : String(p.step), bx, by + 0.5);
-
-      if (p.flash > 0.02) { ctx.globalAlpha = p.flash * 0.65; ctx.fillStyle = '#fff'; drawPieceShape(p.step, r); ctx.fill(); }
-      ctx.restore();
+      drawFirefly(p, toScreenX(p.rx + 0.5), toScreenY(p.ry + 0.5), s * 0.36 * p.scale * (1 + p.z * 0.22), s);
     });
 
-    // 7. Particles & floats
+    // Zero-word Animated Tap Hand on Stage 1 until aimed at the lantern!
+    if (stageIdx === 0 && !isLaunching && pieces.length === 1 && !simulateSalvo(0).allFilled) {
+      const p0 = pieces[0];
+      const hx = toScreenX(p0.x + 0.5), hy = toScreenY(p0.y + 0.5);
+      const bob = Math.abs(Math.sin(timeNow * 3.8)) * 10;
+      ctx.save();
+      ctx.strokeStyle = `rgba(255, 224, 128, ${0.45 + 0.4 * Math.sin(timeNow * 4)})`;
+      ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.arc(hx, hy, s * (0.44 + 0.1 * Math.sin(timeNow * 4)), 0, Math.PI * 2); ctx.stroke();
+      ctx.font = `${Math.round(Math.max(24, s * 0.48))}px 'Segoe UI Emoji', 'Apple Color Emoji', sans-serif`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      ctx.fillText('👆', hx + s * 0.1, hy + s * 0.26 + bob);
+      ctx.restore();
+    }
+
+    // Particles & floats
     particles.forEach(pt => {
       ctx.save(); ctx.globalAlpha = Math.max(0, pt.life); ctx.fillStyle = pt.color;
       ctx.beginPath(); ctx.arc(toScreenX(pt.gx + 0.5), toScreenY(pt.gy + 0.5), pt.r, 0, Math.PI * 2); ctx.fill(); ctx.restore();
@@ -1470,210 +1160,173 @@
     requestAnimationFrame(drawFrame);
   }
 
-  // Input (Wheel zoom + Drag/Swipe pan even starting on a piece on touch + Pinch zoom!)
+  // ===== NATIVE TOUCH CONTROLS (100% reliable on iOS Safari, Android Chrome, Telegram!) =====
+  canvas.addEventListener('touchstart', e => {
+    e.preventDefault();
+    const rect = canvas.getBoundingClientRect();
+    if (e.touches.length === 2) {
+      touchDrag = null; holdState = null;
+      const a = e.touches[0], b = e.touches[1];
+      touchPinch = {
+        dist: Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY),
+        midX: (a.clientX + b.clientX) * 0.5 - rect.left,
+        midY: (a.clientY + b.clientY) * 0.5 - rect.top,
+      };
+      return;
+    }
+    if (e.touches.length === 1) {
+      const t = e.touches[0];
+      const px = t.clientX - rect.left, py = t.clientY - rect.top;
+      const { gx, gy } = cellAtLocal(px, py);
+      const p = !isLaunching ? pieceAt(gx, gy) : null;
+      touchDrag = { id: t.identifier, startX: px, startY: py, lastX: px, lastY: py, moved: false, pieceId: p ? p.id : null };
+      if (p) holdState = { id: t.identifier, pieceId: p.id, elapsed: 0, fired: false, source: 'touch' };
+    }
+  }, { passive: false });
+
+  canvas.addEventListener('touchmove', e => {
+    e.preventDefault();
+    const rect = canvas.getBoundingClientRect();
+    if (e.touches.length === 2) {
+      const a = e.touches[0], b = e.touches[1];
+      const dist = Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY);
+      const midX = (a.clientX + b.clientX) * 0.5 - rect.left;
+      const midY = (a.clientY + b.clientY) * 0.5 - rect.top;
+      if (touchPinch && touchPinch.dist > 8) {
+        applyZoomAt(cam.targetZoom * (dist / touchPinch.dist), midX, midY);
+        cam.targetCx = Math.max(-1, Math.min(GRID_W + 1, cam.targetCx - (midX - touchPinch.midX) / cam.targetZoom));
+        cam.targetCy = Math.max(-1, Math.min(GRID_H + 1, cam.targetCy - (midY - touchPinch.midY) / cam.targetZoom));
+        manualCam = true;
+      }
+      touchPinch = { dist, midX, midY };
+      return;
+    }
+    if (e.touches.length === 1 && touchDrag) {
+      const t = e.touches[0];
+      const px = t.clientX - rect.left, py = t.clientY - rect.top;
+      const total = Math.hypot(px - touchDrag.startX, py - touchDrag.startY);
+      if (total > 8 || touchDrag.moved) {
+        touchDrag.moved = true;
+        if (holdState && holdState.source === 'touch') holdState = null;
+        const dx = px - touchDrag.lastX, dy = py - touchDrag.lastY;
+        cam.targetCx = Math.max(-1, Math.min(GRID_W + 1, cam.targetCx - dx / cam.targetZoom));
+        cam.targetCy = Math.max(-1, Math.min(GRID_H + 1, cam.targetCy - dy / cam.targetZoom));
+        cam.cx = cam.targetCx; cam.cy = cam.targetCy; // instant finger-locked feel!
+        manualCam = true;
+      }
+      touchDrag.lastX = px; touchDrag.lastY = py;
+    }
+  }, { passive: false });
+
+  function finishTouch(cancelled) {
+    touchPinch = null;
+    const heldFired = holdState && holdState.source === 'touch' && holdState.fired;
+    if (holdState && holdState.source === 'touch') holdState = null;
+    if (touchDrag && !cancelled && !touchDrag.moved && !heldFired && touchDrag.pieceId !== null) {
+      const p = pieces.find(q => q.id === touchDrag.pieceId);
+      if (p && !isLaunching) rotatePiece(p, 1);
+    }
+    touchDrag = null;
+  }
+  canvas.addEventListener('touchend', e => { if (e.touches.length === 0) finishTouch(false); }, { passive: false });
+  canvas.addEventListener('touchcancel', () => finishTouch(true), { passive: false });
+
+  // ===== MOUSE CONTROLS (ignores touch pointerType so no double events!) =====
   canvas.addEventListener('contextmenu', e => e.preventDefault());
   canvas.addEventListener('auxclick', e => e.preventDefault());
-  // Prevent mobile browser pull-to-refresh / elastic scroll while swiping canvas
-  canvas.addEventListener('touchstart', e => { if (e.touches.length >= 1) e.preventDefault(); }, { passive: false });
-  canvas.addEventListener('touchmove', e => { e.preventDefault(); }, { passive: false });
   canvas.addEventListener('wheel', e => {
     e.preventDefault();
     const rect = canvas.getBoundingClientRect();
     applyZoomAt(cam.targetZoom * (e.deltaY < 0 ? 1.14 : 0.88), e.clientX - rect.left, e.clientY - rect.top);
   }, { passive: false });
 
-  let pendingTap = null; // { pointerId, pieceId, startX, startY, gx, gy }
-
-  canvas.addEventListener('pointermove', e => {
-    if (e.pointerType !== 'mouse') e.preventDefault();
+  canvas.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse') return;
     const rect = canvas.getBoundingClientRect();
     const px = e.clientX - rect.left, py = e.clientY - rect.top;
-    if (activePointers.has(e.pointerId)) activePointers.set(e.pointerId, { x: px, y: py });
-    if (activePointers.size === 2) {
-      pendingTap = null; dragState = null;
-      const pts = [...activePointers.values()];
-      const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
-      const midX = (pts[0].x + pts[1].x) * 0.5, midY = (pts[0].y + pts[1].y) * 0.5;
-      if (pinchState && pinchState.dist > 8) {
-        applyZoomAt(cam.targetZoom * (dist / pinchState.dist), midX, midY);
-        cam.targetCx -= (midX - pinchState.midX) / cam.targetZoom;
-        cam.targetCy -= (midY - pinchState.midY) / cam.targetZoom;
-        manualCam = true;
-      }
-      pinchState = { dist, midX, midY }; return;
+    const { gx, gy } = cellAtLocal(px, py);
+    const p = !isLaunching ? pieceAt(gx, gy) : null;
+    if (e.button === 1 && p) {
+      e.preventDefault(); starterId = p.id; updateUI(); fireSalvo(false); return;
     }
-    if (dragState && dragState.pointerId === e.pointerId) {
-      const dx = px - dragState.lastX, dy = py - dragState.lastY;
-      const totalMove = Math.hypot(px - dragState.startX, py - dragState.startY);
-      if (totalMove > 9 || dragState.moved) {
-        dragState.moved = true;
-        if (pendingTap && pendingTap.pointerId === e.pointerId) pendingTap = null;
-        cam.targetCx = Math.max(-1, Math.min(GRID_W + 1, cam.targetCx - dx / cam.targetZoom));
-        cam.targetCy = Math.max(-1, Math.min(GRID_H + 1, cam.targetCy - dy / cam.targetZoom));
-        manualCam = true;
-        dragState.lastX = px; dragState.lastY = py;
-      }
-      return;
-    }
+    if (e.button === 2 && p) { e.preventDefault(); rotatePiece(p, 1); return; }
+    mouseDrag = { startX: px, startY: py, lastX: px, lastY: py, moved: false, pieceId: p ? p.id : null };
+    if (p) holdState = { id: 'mouse', pieceId: p.id, elapsed: 0, fired: false, source: 'mouse' };
+    else canvas.classList.add('dragging');
+  });
+  canvas.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return;
-    const { gx, gy } = cellFromEvent(e);
+    const rect = canvas.getBoundingClientRect();
+    const px = e.clientX - rect.left, py = e.clientY - rect.top;
+    if (mouseDrag) {
+      const total = Math.hypot(px - mouseDrag.startX, py - mouseDrag.startY);
+      if (total > 7 || mouseDrag.moved) {
+        mouseDrag.moved = true;
+        if (holdState && holdState.source === 'mouse') holdState = null;
+        cam.targetCx = Math.max(-1, Math.min(GRID_W + 1, cam.targetCx - (px - mouseDrag.lastX) / cam.targetZoom));
+        cam.targetCy = Math.max(-1, Math.min(GRID_H + 1, cam.targetCy - (py - mouseDrag.lastY) / cam.targetZoom));
+        manualCam = true;
+      }
+      mouseDrag.lastX = px; mouseDrag.lastY = py; return;
+    }
+    const { gx, gy } = cellAtLocal(px, py);
     const hp = pieceAt(gx, gy);
     hoveredId = hp ? hp.id : null;
     canvas.classList.toggle('over-piece', !!hp);
   });
-
-  function endPtr(e, cancelled = false) {
-    activePointers.delete(e.pointerId);
-    if (activePointers.size < 2) pinchState = null;
-
-    if (pendingTap && pendingTap.pointerId === e.pointerId) {
-      const pt = pendingTap;
-      pendingTap = null;
-      if (!cancelled && !(dragState && dragState.moved)) {
-        const p = pieces.find(q => q.id === pt.pieceId);
-        if (p && !isLaunching) {
-          if (pickStartMode) {
-            starterId = p.id;
-            pickStartMode = false;
-            btnPickStart.classList.remove('picking');
-            addFloat(p.x, p.y - 0.35, tr().starterSet, '#ffc44d', 1.0);
-            sfx.pick(); updateHud();
-          } else {
-            rotatePiece(p, 1);
-          }
-        }
-      }
-    } else if (!cancelled && dragState && dragState.pointerId === e.pointerId && !dragState.moved) {
-      // Only show a gentle whisper if the player deliberately tapped a DORMANT piece (never on empty dark floor!)
-      const { gx, gy } = dragState;
-      const rect = canvas.getBoundingClientRect();
-      const moveDist = Math.hypot(((e.clientX || 0) - rect.left) - dragState.startX, ((e.clientY || 0) - rect.top) - dragState.startY);
-      const isDormantPiece = moveDist < 6 && STAGES.slice(stageIdx + 1).some(st =>
-        st.addPieces.some(ap => ap.x === gx && ap.y === gy && !litMask[gy]?.[gx])
-      );
-      if (isDormantPiece) {
-        sfx.noPower(); showToast(tr().noPower);
-        wavesFx.push({ x: gx, y: gy, r: 0.1, maxR: 0.85, color: 'rgba(120,180,255,0.5)', life: 0.7 });
-      }
+  function endMouse(cancelled) {
+    const heldFired = holdState && holdState.source === 'mouse' && holdState.fired;
+    if (holdState && holdState.source === 'mouse') holdState = null;
+    if (mouseDrag && !cancelled && !mouseDrag.moved && !heldFired && mouseDrag.pieceId !== null) {
+      const p = pieces.find(q => q.id === mouseDrag.pieceId);
+      if (p && !isLaunching) rotatePiece(p, -1);
     }
-
-    if (dragState && dragState.pointerId === e.pointerId) { dragState = null; canvas.classList.remove('dragging'); }
+    mouseDrag = null; canvas.classList.remove('dragging');
   }
-  canvas.addEventListener('pointerup', e => endPtr(e, false));
-  canvas.addEventListener('pointercancel', e => endPtr(e, true));
-  canvas.addEventListener('pointerleave', e => { hoveredId = null; canvas.classList.remove('over-piece'); if (e.pointerType === 'mouse') endPtr(e, true); });
-
-  canvas.addEventListener('pointerdown', e => {
-    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
-    const rect = canvas.getBoundingClientRect();
-    const px = e.clientX - rect.left, py = e.clientY - rect.top;
-    activePointers.set(e.pointerId, { x: px, y: py });
-    if (activePointers.size === 2) {
-      pendingTap = null; dragState = null; canvas.classList.remove('dragging');
-      const pts = [...activePointers.values()];
-      pinchState = { dist: Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y), midX: (pts[0].x + pts[1].x) * 0.5, midY: (pts[0].y + pts[1].y) * 0.5 };
-      return;
-    }
-    const { gx, gy } = cellFromEvent(e);
-    const p = !isLaunching ? pieceAt(gx, gy) : null;
-
-    // On touch devices: defer tap vs swipe until pointerup so swiping ALWAYS pans cleanly!
-    if (e.pointerType !== 'mouse') {
-      e.preventDefault();
-      dragState = { pointerId: e.pointerId, startX: px, startY: py, lastX: px, lastY: py, gx, gy, moved: false };
-      if (p) pendingTap = { pointerId: e.pointerId, pieceId: p.id, startX: px, startY: py, gx, gy };
-      return;
-    }
-
-    if (!p) {
-      dragState = { pointerId: e.pointerId, startX: px, startY: py, lastX: px, lastY: py, gx, gy, moved: false };
-      canvas.classList.add('dragging');
-      return;
-    }
-    if (pickStartMode || e.button === 1) {
-      e.preventDefault();
-      starterId = p.id;
-      pickStartMode = false;
-      btnPickStart.classList.remove('picking');
-      addFloat(p.x, p.y - 0.35, tr().starterSet, '#ffc44d', 1.0);
-      sfx.pick(); updateHud();
-      if (e.button === 1) fireSalvo(false);
-      return;
-    }
-    if (e.button === 2) { e.preventDefault(); rotatePiece(p, 1); return; }
-    rotatePiece(p, -1);
-  });
+  canvas.addEventListener('pointerup', e => { if (e.pointerType === 'mouse') endMouse(false); });
+  canvas.addEventListener('pointercancel', e => { if (e.pointerType === 'mouse') endMouse(true); });
+  canvas.addEventListener('pointerleave', e => { hoveredId = null; canvas.classList.remove('over-piece'); if (e.pointerType === 'mouse') endMouse(true); });
 
   // Buttons
-  function toggleLang() { save.lang = save.lang === 'ru' ? 'en' : 'ru'; persist(); sfx.pick(); applyLangUI(); }
-  document.getElementById('btnLang').addEventListener('click', toggleLang);
-  document.getElementById('btnMenuLang').addEventListener('click', toggleLang);
-
-  btnBeam.addEventListener('click', () => {
-    showBeam = !showBeam; btnBeam.classList.toggle('active-pill', showBeam); sfx.pick(); updateHud();
-  });
-  btnOverview.addEventListener('click', () => {
-    overviewMode = !overviewMode; btnOverview.classList.toggle('active-pill', overviewMode); sfx.pick(); computeCameraTarget(false, false);
-  });
-  btnPickStart.addEventListener('click', () => {
-    if (isLaunching) return;
-    pickStartMode = !pickStartMode; btnPickStart.classList.toggle('picking', pickStartMode); sfx.pick(); updateHud();
-  });
-  document.getElementById('btnZoomIn').addEventListener('click', () => { sfx.pick(); applyZoomAt(cam.targetZoom * 1.22); });
-  document.getElementById('btnZoomOut').addEventListener('click', () => { sfx.pick(); applyZoomAt(cam.targetZoom * 0.82); });
-  document.getElementById('camPct').addEventListener('click', () => { sfx.pick(); computeCameraTarget(false, false); });
-  document.getElementById('btnCamCenter').addEventListener('click', () => { sfx.pick(); computeCameraTarget(false, false); });
-
-  document.getElementById('btnStartPlay').addEventListener('click', () => { startOverlay.classList.remove('open'); sfx.pick(); startNewRun(); });
+  document.getElementById('btnMenu').addEventListener('click', () => { updateUI(); menuOverlay.classList.add('open'); });
+  document.getElementById('btnCloseMenu').addEventListener('click', () => menuOverlay.classList.remove('open'));
   document.getElementById('btnLaunch').addEventListener('click', () => fireSalvo(false));
   btnUndo.addEventListener('click', () => {
     if (isLaunching || !undoStack.length) return;
-    const last = undoStack.pop();
-    const p = pieces.find(q => q.id === last.id);
-    if (p) { p.dir = last.prevDir; p.scale = 1.1; sfx.rotate(); }
-    updateHud();
-  });
-  document.getElementById('btnReset').addEventListener('click', () => {
-    if (isLaunching) return; sfx.pick(); restorePieces(stageSnap);
+    const last = undoStack.pop(); const p = pieces.find(q => q.id === last.id);
+    if (p) { p.dir = last.prevDir; p.scale = 1.1; sfx.rotate(); } updateUI();
   });
   document.getElementById('btnHint').addEventListener('click', () => {
     if (isLaunching) return;
-    const st = STAGES[stageIdx];
-    if (!hintUsedOnStage) hintCountTotal++;
-    hintUsedOnStage = true;
-    starterId = st.solStart;
+    const st = STAGES[stageIdx]; hintUsedOnStage = true; starterId = st.solStart;
     const wrong = pieces.find((p, i) => p.dir !== st.solDirs[i]);
-    if (wrong) {
-      undoStack.push({ id: wrong.id, prevDir: wrong.dir });
-      wrong.dir = st.solDirs[wrong.id];
-      wrong.scale = 1.25; wrong.flash = 0.85;
-    }
-    sfx.pick(); updateHud();
+    if (wrong) { undoStack.push({ id: wrong.id, prevDir: wrong.dir }); wrong.dir = st.solDirs[wrong.id]; wrong.scale = 1.25; wrong.flash = 0.85; }
+    sfx.pick(); updateUI();
   });
-  document.getElementById('btnMenu').addEventListener('click', () => { applyLangUI(); startOverlay.classList.add('open'); });
-  document.getElementById('btnSound').addEventListener('click', () => {
-    sfx.enabled = !sfx.enabled; save.muted = !sfx.enabled; persist();
-    document.getElementById('btnSound').textContent = sfx.enabled ? '🔊' : '🔇';
-  });
+  document.getElementById('btnLang').addEventListener('click', () => { save.lang = save.lang === 'ru' ? 'en' : 'ru'; persist(); sfx.pick(); updateUI(); });
+  document.getElementById('btnBeam').addEventListener('click', () => { showBeam = !showBeam; sfx.pick(); updateUI(); });
+  document.getElementById('btnOverview').addEventListener('click', () => { overviewMode = !overviewMode; sfx.pick(); computeCamera(false, false); updateUI(); });
+  document.getElementById('btnSound').addEventListener('click', () => { sfx.enabled = !sfx.enabled; save.muted = !sfx.enabled; persist(); updateUI(); });
+  document.getElementById('btnReset').addEventListener('click', () => { if (!isLaunching) { menuOverlay.classList.remove('open'); restore(stageSnap); sfx.pick(); } });
+  document.getElementById('btnRestart').addEventListener('click', () => { menuOverlay.classList.remove('open'); startNewRun(); sfx.pick(); });
   document.getElementById('btnView').addEventListener('click', () => {
     save.viewMobile = !save.viewMobile;
     document.body.classList.toggle('mobile-preview', save.viewMobile);
-    document.getElementById('btnView').classList.toggle('active-pill', save.viewMobile);
-    persist(); setTimeout(resize, 40);
+    persist(); updateUI(); setTimeout(resize, 40);
   });
+  document.getElementById('btnZoomIn').addEventListener('click', () => { sfx.pick(); applyZoomAt(cam.targetZoom * 1.22); });
+  document.getElementById('btnZoomOut').addEventListener('click', () => { sfx.pick(); applyZoomAt(cam.targetZoom * 0.82); });
+  document.getElementById('btnCamCenter').addEventListener('click', () => { sfx.pick(); computeCamera(false, false); });
   document.getElementById('btnPlayAgain').addEventListener('click', () => { winOverlay.classList.remove('open'); startNewRun(); });
-  document.getElementById('btnReplayLast').addEventListener('click', () => {
-    winOverlay.classList.remove('open'); restorePieces(preSalvoSnap); setTimeout(() => fireSalvo(true), 160);
-  });
+  document.getElementById('btnReplayLast').addEventListener('click', () => { winOverlay.classList.remove('open'); restore(preSalvoSnap); setTimeout(() => fireSalvo(true), 160); });
   window.addEventListener('resize', resize);
   if (window.visualViewport) window.visualViewport.addEventListener('resize', resize);
 
-  // Small read-only hook for automated smoke test
-  window.__BSLIGHT__ = {
+  window.__BSG__ = {
     getState: () => ({
       stageIdx, stageNum: stageIdx + 1, lang: save.lang,
-      showBeam, overviewMode, isLaunching, gameComplete, expandingWait,
-      starterId, lightPct: litFloorPercent(),
+      showBeam, isLaunching, gameComplete, expandingWait,
+      starterId, lightPct: litFloorPct(),
       pieces: pieces.map(p => ({ id: p.id, x: p.x, y: p.y, rx: p.rx, ry: p.ry, dir: p.dir, step: p.step })),
       sim: simulateSalvo(starterId),
       cam: { ...cam, baseAutoZoom, manualCam, viewW, viewH },
@@ -1681,16 +1334,12 @@
     startNewRun,
     fireSalvo: () => fireSalvo(false),
     solveStepHint: () => document.getElementById('btnHint').click(),
-    toggleBeam: () => btnBeam.click(),
   };
 
-  // Boot
   document.body.classList.toggle('mobile-preview', !!save.viewMobile);
-  document.getElementById('btnView').classList.toggle('active-pill', !!save.viewMobile);
-  document.getElementById('btnSound').textContent = sfx.enabled ? '🔊' : '🔇';
   startNewRun();
   resize();
-  applyLangUI();
+  updateUI();
   requestAnimationFrame(drawFrame);
 })();
 </script>
